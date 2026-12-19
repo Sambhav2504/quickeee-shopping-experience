@@ -6,7 +6,6 @@ import { AppShell } from "../components/layout/AppShell";
 import { ProductCard } from "../components/products/ProductCard";
 import { ProductSkeleton } from "../components/products/ProductSkeleton";
 import { VariantSheet } from "../components/products/VariantSheet";
-import { IntroOverlay } from "../components/discovery/IntroOverlay";
 import { ShopTheLook } from "../components/discovery/ShopTheLook";
 import {
   CATEGORIES,
@@ -86,7 +85,7 @@ export function ListingPage() {
   }, [activeSlug, savedOnly, wishlist, searchQuery, selectedSizeFilter, selectedVibe, sortBy]);
 
   if (category && !VALID_CATEGORY_SLUGS.has(category)) {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/shop" replace />;
   }
 
   const handleAddConfirm = (product: Product, size: string) => {
@@ -215,7 +214,7 @@ export function ListingPage() {
             >
               {CATEGORIES.map((cat) => {
                 const active = cat.slug === activeSlug;
-                const to = cat.slug === "all" ? "/" : `/c/${cat.slug}`;
+                const to = cat.slug === "all" ? "/shop" : `/c/${cat.slug}`;
                 return (
                   <Link
                     key={cat.slug}
@@ -442,7 +441,6 @@ export function ListingPage() {
         onClose={() => setSheetProduct(null)}
         onConfirm={handleAddConfirm}
       />
-      {activeSlug === "all" && <IntroOverlay />}
     </AppShell>
   );
 }

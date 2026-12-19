@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import { Toaster } from "sonner";
+import { HomePage } from "./pages/HomePage";
 import { ListingPage } from "./pages/ListingPage";
 import { BagPage } from "./pages/BagPage";
 import { CouponsPage } from "./pages/CouponsPage";
@@ -10,7 +11,8 @@ export default function App() {
   return (
     <>
       <Routes>
-        <Route path="/" element={<ListingPage />} />
+        <Route path="/" element={<HomePage />} />
+        <Route path="/shop" element={<ListingPage />} />
         <Route path="/c/:category" element={<ListingPage />} />
         <Route path="/bag" element={<BagPage />} />
         <Route path="/coupons" element={<CouponsPage />} />

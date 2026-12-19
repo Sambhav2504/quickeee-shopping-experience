@@ -68,7 +68,7 @@ export function SuccessPage() {
 
   const handleContinue = () => {
     completeContinueShopping();
-    navigate("/", { replace: true });
+    navigate("/shop", { replace: true });
   };
 
   return (

@@ -83,7 +83,7 @@ export function BagPage() {
               Your bag is empty. Let's find something you'll love.
             </p>
             <Link
-              to="/"
+              to="/shop"
               className="mt-6 inline-flex min-h-12 items-center justify-center bg-[var(--text-primary)] px-7 text-sm font-semibold text-white transition-colors hover:bg-black"
             >
               Continue shopping
