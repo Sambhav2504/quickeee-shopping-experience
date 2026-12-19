@@ -1,6 +1,8 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import { Toaster } from "sonner";
 import { ListingPage } from "./pages/ListingPage";
+import { BagPage } from "./pages/BagPage";
+import { CouponsPage } from "./pages/CouponsPage";
 import { AppShell } from "./components/layout/AppShell";
 
 function ComingNext({ label }: { label: string }) {
@@ -22,8 +24,8 @@ export default function App() {
       <Routes>
         <Route path="/" element={<ListingPage />} />
         <Route path="/c/:category" element={<ListingPage />} />
-        <Route path="/bag" element={<ComingNext label="Bag" />} />
-        <Route path="/coupons" element={<ComingNext label="Coupons" />} />
+        <Route path="/bag" element={<BagPage />} />
+        <Route path="/coupons" element={<CouponsPage />} />
         <Route path="/checkout" element={<ComingNext label="Checkout" />} />
         <Route path="/success" element={<ComingNext label="Order Success" />} />
         <Route path="*" element={<Navigate to="/" replace />} />
