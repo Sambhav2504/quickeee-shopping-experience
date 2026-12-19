@@ -154,7 +154,7 @@ export function CheckoutPage() {
       setIsProcessing(false);
 
       if (method === "upi" && upiResult.willSimulateFailure) {
-        setPaymentError("Payment fail ho gaya. Koi nahi, dobara try karo.");
+        setPaymentError("Payment failed. No worries, please try again.");
         return;
       }
 
@@ -668,7 +668,7 @@ export function CheckoutPage() {
               {isProcessing ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                  Payment ho raha hai...
+                  Processing payment...
                 </>
               ) : (
                 `Pay ${formatINR(pricing.payable)}`
@@ -676,7 +676,7 @@ export function CheckoutPage() {
             </button>
             {isProcessing ? (
               <p aria-live="polite" className="text-center text-xs text-[var(--text-secondary)]">
-                Payment ho raha hai. Bas ek second.
+                Processing your payment. Just a moment.
               </p>
             ) : !canPay && blockerHint ? (
               <p aria-live="polite" className="text-center text-xs text-[var(--text-secondary)]">

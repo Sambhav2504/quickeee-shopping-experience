@@ -14,3 +14,8 @@
 - **Pure storage sanitizers:** Extracted `src/utils/storage.ts` with 5 Vitest unit tests covering bad JSON, unknown `productId`/invalid `size`, qty clamping `1..10`, coupon normalization, and malformed order snapshots.
 - **Order snapshot & route guards:** `/checkout` redirects to `/bag` when the bag is empty; `/success` renders strictly from `lastOrder` and redirects to `/` if missing. `Continue shopping` clears cart, coupon, and `lastOrder` only after a successful mock payment.
 
+## Copy Update — English Microcopy (2026-12-19)
+
+- **Switched microcopy to English:** Replaced all Hinglish supporting strings with concise, natural English by the candidate's decision, for clarity and a consistent tone across the whole shopping flow.
+- **No logic or visual changes:** Only user-facing copy and the matching pricing test assertion were updated; all dynamic amounts, pricing rules, validation, layout, and the exact footer (`Made with ❤ by Sambhav Kumath`) remain unchanged.
+

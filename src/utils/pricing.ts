@@ -121,7 +121,7 @@ export function normalizeCouponCode(raw: string): string {
 
 export function getFreeDeliveryMessage(subtotal: number): string {
   if (subtotal > FREE_DELIVERY_MIN_EXCLUSIVE) {
-    return "Free delivery unlocked. Aaj ka plan set.";
+    return "Free delivery unlocked.";
   }
   const remaining = Math.max(0, FREE_DELIVERY_TARGET - subtotal);
   return `Add ${formatINR(remaining)} more for free delivery`;

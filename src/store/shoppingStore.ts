@@ -230,7 +230,7 @@ export const useShoppingStore = create<ShoppingStoreState>((set, get) => ({
     if (!coupon) {
       return {
         ok: false,
-        message: "Ye code kaam nahi kar raha. Ek baar aur check karo.",
+        message: "This code isn't valid. Please check it and try again.",
       };
     }
 
@@ -241,7 +241,7 @@ export const useShoppingStore = create<ShoppingStoreState>((set, get) => ({
         ok: false,
         message:
           evaluation.reason === "expired"
-            ? "Ye code expire ho chuka hai."
+            ? "This code has expired."
             : evaluation.message,
       };
     }
@@ -250,7 +250,7 @@ export const useShoppingStore = create<ShoppingStoreState>((set, get) => ({
     set({ couponCode: coupon.code, couponRemovalNotice: null });
     return {
       ok: true,
-      message: `Code lag gaya. ₹${evaluation.discount.toLocaleString("en-IN")} bach gaye.`,
+      message: `Code applied. You saved ₹${evaluation.discount.toLocaleString("en-IN")}.`,
     };
   },
 

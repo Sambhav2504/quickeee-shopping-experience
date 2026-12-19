@@ -82,7 +82,7 @@ export function SuccessPage() {
             Order Confirmed
           </h1>
           <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
-            Order locked. Fit aa raha hai.
+            Order confirmed.
           </p>
 
           <div className="mt-5 inline-flex items-center gap-2 border border-dashed border-[var(--text-primary)] bg-[var(--bg-canvas)] px-4 py-2 text-sm">

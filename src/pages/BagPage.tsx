@@ -73,7 +73,7 @@ export function BagPage() {
               Your bag is empty
             </h2>
             <p className="mt-2 text-sm text-[var(--text-secondary)]">
-              Bag khaali hai. Chalo kuch dhundhte hain.
+              Your bag is empty. Let's find something you'll love.
             </p>
             <Link
               to="/"

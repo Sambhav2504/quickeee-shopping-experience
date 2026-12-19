@@ -86,7 +86,7 @@ describe("pricing engine", () => {
     expect(result.remainingForFreeDelivery).toBe(0);
     expect(result.payable).toBe(1000);
     expect(getFreeDeliveryMessage(1000)).toBe(
-      "Free delivery unlocked. Aaj ka plan set."
+      "Free delivery unlocked."
     );
   });
 

@@ -63,7 +63,7 @@ export function ListingPage() {
   const handleAddConfirm = (product: Product, size: string) => {
     const res = addToBag(product.id, size, 1);
     if (res.ok) {
-      toast.success("Bag mein aa gaya.", {
+      toast.success("Added to bag.", {
         description: `${product.name} (${size})`,
       });
     }
@@ -190,7 +190,7 @@ export function ListingPage() {
                 Nothing in this size
               </p>
               <p className="mt-2 text-sm text-[var(--text-secondary)]">
-                Is vibe mein kuch nahi mila. Filters thode kam karo.
+                Nothing matches these filters. Try removing a few.
               </p>
               <button
                 type="button"
