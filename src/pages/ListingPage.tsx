@@ -6,7 +6,6 @@ import { AppShell } from "../components/layout/AppShell";
 import { ProductCard } from "../components/products/ProductCard";
 import { ProductSkeleton } from "../components/products/ProductSkeleton";
 import { VariantSheet } from "../components/products/VariantSheet";
-import { ShopTheLook } from "../components/discovery/ShopTheLook";
 import {
   CATEGORIES,
   VALID_CATEGORY_SLUGS,
@@ -85,7 +84,7 @@ export function ListingPage() {
   }, [activeSlug, savedOnly, wishlist, searchQuery, selectedSizeFilter, selectedVibe, sortBy]);
 
   if (category && !VALID_CATEGORY_SLUGS.has(category)) {
-    return <Navigate to="/shop" replace />;
+    return <Navigate to="/categories" replace />;
   }
 
   const handleAddConfirm = (product: Product, size: string) => {
@@ -109,102 +108,47 @@ export function ListingPage() {
 
   return (
     <AppShell>
-      {/* Full-bleed split editorial hero (Cometeer × Peak Design inspired rhythm) */}
-      {activeSlug === "all" && categoryConfig ? (
+      {/* Clean focused editorial header — proper un-cropped 4:5 portrait frame on categories */}
+      {categoryConfig && (
         <section
-          aria-label="Featured collection"
-          className="grid w-full grid-cols-1 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] lg:min-h-[78vh] lg:grid-cols-2"
+          aria-label={`${categoryConfig.title} collection`}
+          className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]"
         >
-          <div className="flex flex-col justify-center px-6 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
-            <div className="border-l border-[var(--text-primary)]/35 pl-5 sm:pl-7">
+          <div
+            className={`mx-auto grid max-w-7xl grid-cols-1 items-center gap-6 px-4 py-8 sm:px-6 sm:py-10 lg:px-8 ${
+              activeSlug === "all"
+                ? ""
+                : "sm:grid-cols-[1fr_240px] lg:grid-cols-[1fr_280px]"
+            }`}
+          >
+            <div className="border-l border-[var(--text-primary)]/35 pl-5">
               <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--text-secondary)]">
                 {categoryConfig.eyebrow}
               </span>
-              <h1 className="mt-4 font-display text-5xl leading-[0.94] tracking-[-0.03em] sm:text-7xl lg:text-[5.5rem]">
-                Curated drops,
-                <br />
-                delivered <em className="italic font-normal">fast.</em>
+              <h1 className="mt-2 font-display text-5xl leading-none tracking-[-0.03em] sm:text-6xl lg:text-7xl">
+                {categoryConfig.title}
               </h1>
-              <p className="mt-5 max-w-md text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+              <p className="mt-3 max-w-lg text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
                 {categoryConfig.description}
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <a
-                  href="#catalogue"
-                  className="inline-flex min-h-12 items-center justify-center rounded-full bg-[var(--accent-lime)] px-8 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--text-primary)] transition-colors hover:bg-[var(--accent-lime-hover)]"
-                >
-                  Shop the edit
-                </a>
-                <Link
-                  to="/coupons"
-                  className="inline-flex min-h-12 items-center text-xs font-semibold uppercase tracking-[0.14em] text-[var(--text-primary)] underline underline-offset-8 decoration-1 transition-opacity hover:opacity-70"
-                >
-                  View offers
-                </Link>
-              </div>
             </div>
-          </div>
 
-          <div className="grid grid-cols-2 bg-[#ECEAE3]">
-            <div className="aspect-[4/5] w-full overflow-hidden lg:aspect-auto lg:h-full">
-              <img
-                src={categoryConfig.heroImage}
-                alt={categoryConfig.heroAlt}
-                className="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-[1.02] motion-reduce:transition-none"
-              />
-            </div>
-            {categoryConfig.secondaryHeroImage && (
-              <div className="aspect-[4/5] w-full overflow-hidden border-l border-[var(--bg-canvas)] lg:aspect-auto lg:h-full">
+            {activeSlug !== "all" && (
+              <div className="aspect-[4/5] w-full max-w-[240px] overflow-hidden bg-[#ECEAE3] sm:max-w-none">
                 <img
-                  src={categoryConfig.secondaryHeroImage}
-                  alt={categoryConfig.secondaryHeroAlt ?? ""}
-                  className="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-[1.02] motion-reduce:transition-none"
+                  src={categoryConfig.heroImage}
+                  alt={categoryConfig.heroAlt}
+                  className={`h-full w-full object-cover ${
+                    categoryConfig.heroPosition ?? "object-center"
+                  }`}
                 />
               </div>
             )}
           </div>
         </section>
-      ) : categoryConfig ? (
-        <section
-          aria-label={`${categoryConfig.title} collection`}
-          className="grid w-full grid-cols-1 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] sm:grid-cols-[1.2fr_1fr]"
-        >
-          <div className="flex flex-col justify-center px-6 py-10 sm:px-10 lg:px-16">
-            <div className="border-l border-[var(--text-primary)]/35 pl-5">
-              <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--text-secondary)]">
-                {categoryConfig.eyebrow}
-              </span>
-              <h1 className="mt-3 font-display text-5xl leading-none tracking-[-0.03em] sm:text-6xl lg:text-7xl">
-                {categoryConfig.title}
-              </h1>
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-                {categoryConfig.description}
-              </p>
-            </div>
-          </div>
-          <div className="aspect-[4/5] max-h-[420px] w-full overflow-hidden bg-[#ECEAE3] sm:aspect-auto sm:max-h-[460px]">
-            <img
-              src={categoryConfig.heroImage}
-              alt={categoryConfig.heroAlt}
-              className="h-full w-full object-cover object-center"
-            />
-          </div>
-        </section>
-      ) : null}
-
-      {/* Minimal editorial value band */}
-      {activeSlug === "all" && (
-        <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-4 py-5 text-center text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--text-secondary)] sm:grid-cols-4 sm:px-6 lg:px-8">
-            <span>Free delivery above ₹999</span>
-            <span>60-min mock delivery</span>
-            <span>Easy size edits in bag</span>
-            <span>Try Before You Buy demo</span>
-          </div>
-        </div>
       )}
 
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
 
         <div id="catalogue" className="scroll-mt-20 space-y-4 pt-6">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -430,10 +374,6 @@ export function ListingPage() {
             </div>
           )}
         </section>
-
-        {activeSlug === "all" && (
-          <ShopTheLook products={PRODUCTS} onSelectProduct={handleCardAdd} />
-        )}
       </div>
 
       <VariantSheet

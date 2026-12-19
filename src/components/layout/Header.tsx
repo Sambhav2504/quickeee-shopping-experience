@@ -9,7 +9,9 @@ export function Header() {
   const { itemCount } = computePricing(cart, PRODUCTS, null);
   const location = useLocation();
   const isShopActive =
-    location.pathname === "/shop" || location.pathname.startsWith("/c/");
+    location.pathname === "/categories" ||
+    location.pathname === "/shop" ||
+    location.pathname.startsWith("/c/");
   const isBagActive = location.pathname === "/bag";
 
   return (
@@ -25,7 +27,7 @@ export function Header() {
 
         <nav aria-label="Primary navigation" className="flex items-center gap-2 sm:gap-4">
           <Link
-            to="/shop"
+            to="/categories"
             className={`inline-flex min-h-11 items-center px-3 text-sm font-medium transition-colors ${
               isShopActive
                 ? "text-[var(--text-primary)] underline underline-offset-4 decoration-2"

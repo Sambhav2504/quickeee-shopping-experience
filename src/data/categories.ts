@@ -8,6 +8,7 @@ export type CategoryConfig = {
   description: string;
   heroImage: string;
   heroAlt: string;
+  heroPosition?: string;
   secondaryHeroImage?: string;
   secondaryHeroAlt?: string;
 };
@@ -16,12 +17,13 @@ export const CATEGORIES: CategoryConfig[] = [
   {
     slug: "all",
     label: "All",
-    eyebrow: "New season drop • 60-min mock delivery",
-    title: "Curated drops, delivered fast.",
+    eyebrow: "Complete collection • 16 pieces",
+    title: "All Pieces",
     description:
-      "Curated streetwear essentials, delivered before the plan starts. Free delivery above ₹999, easy size edits, and transparent pricing.",
+      "Every curated tee, sneaker, cap, bottom, and outerwear piece in one place. Free delivery above ₹999.",
     heroImage: "/products/out-cocoa-hoodie-lifestyle.webp",
     heroAlt: "Model wearing heavyweight cocoa oversized hoodie in studio",
+    heroPosition: "object-[center_20%]",
     secondaryHeroImage: "/products/btm-charcoal-wide-lifestyle.webp",
     secondaryHeroAlt:
       "Model wearing wide-leg stone-ivory tailored trousers and olive shirt in warm studio",
@@ -35,6 +37,7 @@ export const CATEGORIES: CategoryConfig[] = [
       "Heavyweight cotton, relaxed silhouettes, and clean neutral washes built for everyday rotation.",
     heroImage: "/products/tee-noir-oversized-lifestyle.webp",
     heroAlt: "Model wearing heavyweight black oversized crew-neck t-shirt",
+    heroPosition: "object-[center_18%]",
   },
   {
     slug: "sneakers",
@@ -45,6 +48,7 @@ export const CATEGORIES: CategoryConfig[] = [
       "Sculpted leather low-tops, chunky creams, and clean canvas staples ready to lace up.",
     heroImage: "/products/snk-cloud-leather-lifestyle.webp",
     heroAlt: "Model wearing sculpted white chunky leather sneakers on concrete bench",
+    heroPosition: "object-[center_45%]",
   },
   {
     slug: "caps",
@@ -55,6 +59,7 @@ export const CATEGORIES: CategoryConfig[] = [
       "One-size logo-free finishing touches in crisp cotton and breathable mesh.",
     heroImage: "/products/cap-matte-black-lifestyle.webp",
     heroAlt: "Model wearing blank white and black mesh trucker cap",
+    heroPosition: "object-[center_12%]",
   },
   {
     slug: "bottoms",
@@ -65,6 +70,7 @@ export const CATEGORIES: CategoryConfig[] = [
       "Wide-leg pleats, stone tailored trousers, and olive utility cargos with clean drape.",
     heroImage: "/products/btm-stone-cargo-lifestyle.webp",
     heroAlt: "Waist-down studio view of olive utility cargo pants",
+    heroPosition: "object-center",
   },
   {
     slug: "outerwear",
@@ -75,6 +81,7 @@ export const CATEGORIES: CategoryConfig[] = [
       "Heavyweight fleece hoodies and relaxed leather layers built for late-evening plans.",
     heroImage: "/products/out-noir-leather-lifestyle.webp",
     heroAlt: "Model wearing relaxed matte black leather jacket on studio stool",
+    heroPosition: "object-[center_18%]",
   },
 ];
 
