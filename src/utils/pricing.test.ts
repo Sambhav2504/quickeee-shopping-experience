@@ -62,9 +62,9 @@ describe("pricing engine", () => {
   });
 
   it("charges ₹49 delivery when subtotal is exactly ₹999 (Add ₹1 more)", () => {
-    const products = [PRODUCTS.find((p) => p.id === "tee-atelier-white")!];
+    const products = [PRODUCTS.find((p) => p.id === "tee-stone-boxy")!];
     const lines: CartLine[] = [
-      { id: "tee-atelier-white__M", productId: "tee-atelier-white", size: "M", qty: 1 },
+      { id: "tee-stone-boxy__M", productId: "tee-stone-boxy", size: "M", qty: 1 },
     ];
     const result = computePricing(lines, products, null, NOW);
 
@@ -195,18 +195,18 @@ describe("pricing engine", () => {
 
   it("merges lines on variant edit and clamps merged quantity to 10", () => {
     const lines: CartLine[] = [
-      { id: makeCartLineId("tee-noir-hanger", "M"), productId: "tee-noir-hanger", size: "M", qty: 6 },
-      { id: makeCartLineId("tee-noir-hanger", "L"), productId: "tee-noir-hanger", size: "L", qty: 7 },
+      { id: makeCartLineId("tee-noir-oversized", "M"), productId: "tee-noir-oversized", size: "M", qty: 6 },
+      { id: makeCartLineId("tee-noir-oversized", "L"), productId: "tee-noir-oversized", size: "L", qty: 7 },
     ];
 
-    const merged = mergeVariantChange(lines, "tee-noir-hanger__M", "L");
+    const merged = mergeVariantChange(lines, "tee-noir-oversized__M", "L");
     expect(merged).toHaveLength(1);
-    expect(merged[0].id).toBe("tee-noir-hanger__L");
+    expect(merged[0].id).toBe("tee-noir-oversized__L");
     expect(merged[0].qty).toBe(10);
 
-    const renamed = mergeVariantChange(lines, "tee-noir-hanger__M", "S");
+    const renamed = mergeVariantChange(lines, "tee-noir-oversized__M", "S");
     expect(renamed).toHaveLength(2);
-    expect(renamed.find((l) => l.id === "tee-noir-hanger__S")?.qty).toBe(6);
+    expect(renamed.find((l) => l.id === "tee-noir-oversized__S")?.qty).toBe(6);
   });
 
   it("enforces COD eligibility strictly below ₹5,000 on final payable", () => {
@@ -222,10 +222,10 @@ describe("pricing engine", () => {
         .codEligible
     ).toBe(false);
 
-    const sprint = PRODUCTS.find((p) => p.id === "snk-sprint-profile")!;
+    const runner = PRODUCTS.find((p) => p.id === "snk-cloud-leather")!;
     expect(
       computePricing(
-        [{ id: "snk-sprint-profile__UK 8", productId: sprint.id, size: "UK 8", qty: 1 }],
+        [{ id: "snk-cloud-leather__UK 8", productId: runner.id, size: "UK 8", qty: 1 }],
         PRODUCTS,
         null,
         NOW
@@ -254,8 +254,8 @@ describe("pricing engine", () => {
 
   it("restores a removed line and clamps merged quantity to 10 on Undo", () => {
     const removed: CartLine = {
-      id: makeCartLineId("tee-noir-hanger", "M"),
-      productId: "tee-noir-hanger",
+      id: makeCartLineId("tee-noir-oversized", "M"),
+      productId: "tee-noir-oversized",
       size: "M",
       qty: 4,
     };

@@ -137,15 +137,15 @@ export function ListingPage() {
             <div className="hidden grid-cols-2 gap-3 lg:grid">
               <div className="aspect-[4/5] overflow-hidden border border-[var(--border-subtle)] bg-[#ECEAE3]">
                 <img
-                  src="/products/out-sage-hoodie.webp"
-                  alt="Sage green and blush heavyweight fleece hoodies on minimalist rack"
+                  src="/products/out-cocoa-hoodie-lifestyle.webp"
+                  alt="Model wearing heavyweight cocoa oversized hoodie in studio"
                   className="h-full w-full object-cover object-center"
                 />
               </div>
               <div className="mt-6 aspect-[4/5] overflow-hidden border border-[var(--border-subtle)] bg-[#ECEAE3]">
                 <img
-                  src="/products/snk-mesh-runner.webp"
-                  alt="Translucent mesh runner sneakers on clean light grey backdrop"
+                  src="/products/snk-espresso-suede-primary.webp"
+                  alt="Warm espresso brown suede low-top sneakers close-up"
                   className="h-full w-full object-cover object-center"
                 />
               </div>

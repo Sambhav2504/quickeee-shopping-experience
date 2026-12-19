@@ -1,4 +1,5 @@
-import { Heart, Plus } from "lucide-react";
+import { useState } from "react";
+import { Eye, Heart, Plus } from "lucide-react";
 import type { Product } from "../../types/shopping";
 import { formatINR } from "../../utils/formatting";
 import { getDiscountPercent } from "../../utils/pricing";
@@ -19,25 +20,62 @@ export function ProductCard({
   onToggleSave,
   eager = false,
 }: ProductCardProps) {
+  const [showLifestyle, setShowLifestyle] = useState(false);
   const discount = getDiscountPercent(product.price, product.mrp);
   const isOneSize =
     product.sizes.length === 1 && product.sizes[0].toLowerCase() === "one size";
+  const hasLifestyle = Boolean(product.images.lifestyle);
 
   return (
-    <article className="group flex flex-col bg-[var(--bg-surface)] border border-[var(--border-subtle)]">
+    <article className="group flex flex-col border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
       <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#ECEAE3]">
-        <ProductImage
-          src={product.images.primary}
-          alt={product.images.alt}
-          brand={product.brand}
-          eager={eager}
-          className="transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-        />
+        {/* Primary item-focused crop (default) */}
+        <button
+          type="button"
+          onClick={() => {
+            if (hasLifestyle) setShowLifestyle((v) => !v);
+          }}
+          aria-label={
+            hasLifestyle
+              ? `${product.name}: ${showLifestyle ? "showing on-model view, tap for product view" : "showing product view, tap for on-model view"}`
+              : product.name
+          }
+          className="relative block h-full w-full text-left focus-visible:outline-offset-[-2px]"
+        >
+          <ProductImage
+            src={product.images.primary}
+            alt={product.images.alt}
+            brand={product.brand}
+            eager={eager}
+            className="h-full w-full"
+          />
+
+          {/* Lifestyle full on-model frame: crossfades on desktop hover or toggle state */}
+          {hasLifestyle && (
+            <div
+              className={`absolute inset-0 transition-opacity duration-300 ease-out motion-reduce:transition-none ${
+                showLifestyle
+                  ? "opacity-100"
+                  : "opacity-0 group-hover:opacity-100"
+              }`}
+            >
+              <ProductImage
+                src={product.images.lifestyle!}
+                alt={`${product.name} worn by model`}
+                brand={product.brand}
+                eager={false}
+                className="h-full w-full"
+              />
+            </div>
+          )}
+        </button>
+
         {product.badges?.[0] && (
-          <span className="absolute left-2.5 top-2.5 bg-[var(--accent-lime)] px-2 py-0.5 text-[11px] font-semibold capitalize tracking-wide text-[var(--text-primary)]">
+          <span className="pointer-events-none absolute left-2.5 top-2.5 bg-[var(--accent-lime)] px-2 py-0.5 text-[11px] font-semibold capitalize tracking-wide text-[var(--text-primary)]">
             {product.badges[0]}
           </span>
         )}
+
         {onToggleSave && (
           <button
             type="button"
@@ -54,6 +92,23 @@ export function ProductCard({
               className={`h-4 w-4 ${isSaved ? "fill-[#191919] text-[#191919]" : ""}`}
               aria-hidden="true"
             />
+          </button>
+        )}
+
+        {hasLifestyle && (
+          <button
+            type="button"
+            onClick={() => setShowLifestyle((v) => !v)}
+            aria-pressed={showLifestyle}
+            aria-label={
+              showLifestyle
+                ? `Show product close-up for ${product.name}`
+                : `Show lifestyle on-model view for ${product.name}`
+            }
+            className="absolute bottom-2 right-2 inline-flex h-8 items-center gap-1 rounded-full bg-[var(--bg-surface)]/90 px-2.5 text-[11px] font-medium text-[var(--text-primary)] shadow-sm backdrop-blur-xs transition-colors hover:bg-[var(--bg-surface)]"
+          >
+            <Eye className="h-3 w-3" aria-hidden="true" />
+            <span>{showLifestyle ? "Product" : "On model"}</span>
           </button>
         )}
       </div>

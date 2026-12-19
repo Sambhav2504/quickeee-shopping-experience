@@ -20,27 +20,27 @@ describe("storage sanitizers", () => {
   it("drops unknown productId and invalid size entries while preserving valid ones", () => {
     const raw = [
       { id: "bad-prod__M", productId: "does-not-exist", size: "M", qty: 1 },
-      { id: "tee-noir-hanger__XXXL", productId: "tee-noir-hanger", size: "XXXL", qty: 2 },
-      { id: "tee-noir-hanger__M", productId: "tee-noir-hanger", size: "M", qty: 2 },
+      { id: "tee-noir-oversized__XXXL", productId: "tee-noir-oversized", size: "XXXL", qty: 2 },
+      { id: "tee-noir-oversized__M", productId: "tee-noir-oversized", size: "M", qty: 2 },
       null,
       "junk",
     ];
     const clean = sanitizeCart(raw, PRODUCTS);
     expect(clean).toEqual([
-      { id: "tee-noir-hanger__M", productId: "tee-noir-hanger", size: "M", qty: 2 },
+      { id: "tee-noir-oversized__M", productId: "tee-noir-oversized", size: "M", qty: 2 },
     ]);
   });
 
   it("clamps quantities to 1..10 and merges duplicate productId+size entries", () => {
     const raw = [
-      { productId: "cap-noir-mono", size: "One size", qty: 0 },
-      { productId: "tee-noir-hanger", size: "L", qty: 8 },
-      { productId: "tee-noir-hanger", size: "L", qty: 7 },
+      { productId: "cap-matte-black", size: "One size", qty: 0 },
+      { productId: "tee-noir-oversized", size: "L", qty: 8 },
+      { productId: "tee-noir-oversized", size: "L", qty: 7 },
     ];
     const clean = sanitizeCart(raw, PRODUCTS);
     expect(clean).toEqual([
-      { id: "cap-noir-mono__One size", productId: "cap-noir-mono", size: "One size", qty: 1 },
-      { id: "tee-noir-hanger__L", productId: "tee-noir-hanger", size: "L", qty: 10 },
+      { id: "cap-matte-black__One size", productId: "cap-matte-black", size: "One size", qty: 1 },
+      { id: "tee-noir-oversized__L", productId: "tee-noir-oversized", size: "L", qty: 10 },
     ]);
   });
 
@@ -84,17 +84,17 @@ describe("storage sanitizers", () => {
 
   it("sanitizes wishlist IDs and toggles items cleanly", () => {
     const clean = sanitizeWishlist(
-      ["tee-noir-hanger", "unknown-id", 42, "tee-noir-hanger", "cap-noir-mono"],
+      ["tee-noir-oversized", "unknown-id", 42, "tee-noir-oversized", "cap-matte-black"],
       PRODUCTS
     );
-    expect(clean).toEqual(["tee-noir-hanger", "cap-noir-mono"]);
+    expect(clean).toEqual(["tee-noir-oversized", "cap-matte-black"]);
     expect(sanitizeWishlist("not-an-array", PRODUCTS)).toEqual([]);
 
-    expect(toggleWishlistId(clean, "snk-mesh-runner")).toEqual([
-      "tee-noir-hanger",
-      "cap-noir-mono",
-      "snk-mesh-runner",
+    expect(toggleWishlistId(clean, "snk-cream-chunky")).toEqual([
+      "tee-noir-oversized",
+      "cap-matte-black",
+      "snk-cream-chunky",
     ]);
-    expect(toggleWishlistId(clean, "tee-noir-hanger")).toEqual(["cap-noir-mono"]);
+    expect(toggleWishlistId(clean, "tee-noir-oversized")).toEqual(["cap-matte-black"]);
   });
 });
