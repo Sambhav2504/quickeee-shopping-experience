@@ -9,7 +9,7 @@ export function DeliveryProgress({ subtotal }: DeliveryProgressProps) {
   const unlocked = subtotal > 999;
   const pct = unlocked
     ? 100
-    : Math.min(100, Math.round((subtotal / FREE_DELIVERY_TARGET) * 100));
+    : Math.min(99, Math.max(0, Math.floor((subtotal / FREE_DELIVERY_TARGET) * 100)));
 
   return (
     <div

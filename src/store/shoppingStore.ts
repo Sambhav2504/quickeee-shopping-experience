@@ -33,7 +33,13 @@ export const STORAGE_KEYS = {
 function safeReadJSON<T>(key: string): T | null {
   if (typeof window === "undefined") return null;
   try {
-    return parseStoredJSON<T>(window.localStorage.getItem(key));
+    const raw = window.localStorage.getItem(key);
+    if (!raw) return null;
+    const parsed = parseStoredJSON<T>(raw);
+    if (parsed === null) {
+      window.localStorage.removeItem(key);
+    }
+    return parsed;
   } catch {
     return null;
   }
