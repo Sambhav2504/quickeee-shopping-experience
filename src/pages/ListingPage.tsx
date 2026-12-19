@@ -82,17 +82,72 @@ export function ListingPage() {
   return (
     <AppShell>
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
-        <div className="border-b border-[var(--border-subtle)] pb-6">
-          <h1 className="font-display text-4xl leading-tight tracking-tight sm:text-5xl">
-            {categoryConfig?.title ?? "The Edit"}
-          </h1>
-          <p className="mt-1.5 max-w-xl text-sm text-[var(--text-secondary)] sm:text-base">
-            {categoryConfig?.description}
-          </p>
+        {activeSlug === "all" ? (
+          <section
+            aria-label="Featured collection"
+            className="grid grid-cols-1 items-end gap-6 border-b border-[var(--border-subtle)] pb-8 lg:grid-cols-[1.2fr_1fr] lg:gap-10 lg:pb-12"
+          >
+            <div>
+              <span className="inline-block bg-[var(--accent-lime)] px-2.5 py-1 text-xs font-semibold text-[var(--text-primary)]">
+                New season drop • 60-min mock delivery
+              </span>
+              <h1 className="mt-4 font-display text-5xl leading-[0.95] tracking-tight sm:text-7xl lg:text-[5.25rem]">
+                Curated drops,
+                <br />
+                delivered fast.
+              </h1>
+              <p className="mt-4 max-w-lg text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+                {categoryConfig?.description} Free delivery on orders above
+                ₹999, easy size edits, and transparent pricing.
+              </p>
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <a
+                  href="#catalogue"
+                  className="inline-flex min-h-12 items-center justify-center bg-[var(--text-primary)] px-6 text-sm font-semibold text-white transition-colors hover:bg-black"
+                >
+                  Shop the edit
+                </a>
+                <Link
+                  to="/coupons"
+                  className="inline-flex min-h-12 items-center justify-center border border-[var(--text-primary)] bg-transparent px-5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface)]"
+                >
+                  View offers
+                </Link>
+              </div>
+            </div>
 
+            <div className="hidden grid-cols-2 gap-3 lg:grid">
+              <div className="aspect-[4/5] overflow-hidden border border-[var(--border-subtle)] bg-[#ECEAE3]">
+                <img
+                  src="/products/out-sage-hoodie.webp"
+                  alt="Sage green and blush heavyweight fleece hoodies on minimalist rack"
+                  className="h-full w-full object-cover object-center"
+                />
+              </div>
+              <div className="mt-6 aspect-[4/5] overflow-hidden border border-[var(--border-subtle)] bg-[#ECEAE3]">
+                <img
+                  src="/products/snk-mesh-runner.webp"
+                  alt="Translucent mesh runner sneakers on clean light grey backdrop"
+                  className="h-full w-full object-cover object-center"
+                />
+              </div>
+            </div>
+          </section>
+        ) : (
+          <div className="border-b border-[var(--border-subtle)] pb-6">
+            <h1 className="font-display text-5xl leading-tight tracking-tight sm:text-6xl">
+              {categoryConfig?.title ?? "The Edit"}
+            </h1>
+            <p className="mt-2 max-w-xl text-sm text-[var(--text-secondary)] sm:text-base">
+              {categoryConfig?.description}
+            </p>
+          </div>
+        )}
+
+        <div id="catalogue" className="scroll-mt-20 pt-6">
           <nav
             aria-label="Product categories"
-            className="mt-5 flex gap-2 overflow-x-auto pb-1"
+            className="flex gap-2 overflow-x-auto pb-1"
           >
             {CATEGORIES.map((cat) => {
               const active = cat.slug === activeSlug;
