@@ -14,6 +14,7 @@ import {
   makeCartLineId,
   mergeVariantChange,
   normalizeCouponCode,
+  restoreCartLine,
 } from "../utils/pricing";
 import {
   parseStoredJSON,
@@ -97,6 +98,7 @@ export type ShoppingStoreState = {
   updateQty: (lineId: string, qty: number) => void;
   changeVariant: (lineId: string, newSize: string) => void;
   removeLine: (lineId: string) => void;
+  restoreLine: (line: CartLine) => void;
   setTrySize: (lineId: string, trySize?: string) => void;
 
   applyCoupon: (rawCode: string) => { ok: boolean; message: string };
@@ -203,6 +205,21 @@ export const useShoppingStore = create<ShoppingStoreState>((set, get) => ({
 
   removeLine: (lineId) => {
     const nextCart = get().cart.filter((l) => l.id !== lineId);
+    const { couponCode, removalNotice } = revalidateCouponForCart(
+      nextCart,
+      get().couponCode
+    );
+    safeWriteJSON(STORAGE_KEYS.cart, nextCart);
+    safeWriteJSON(STORAGE_KEYS.coupon, couponCode);
+    set({
+      cart: nextCart,
+      couponCode,
+      couponRemovalNotice: removalNotice,
+    });
+  },
+
+  restoreLine: (line) => {
+    const nextCart = restoreCartLine(get().cart, line);
     const { couponCode, removalNotice } = revalidateCouponForCart(
       nextCart,
       get().couponCode

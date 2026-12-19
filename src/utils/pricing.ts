@@ -224,3 +224,17 @@ export function mergeVariantChange(
         : line
     );
 }
+
+/**
+ * Pure helper to restore a previously removed cart line (used for Undo toast).
+ * If a matching `productId__size` line was re-added meanwhile, merges quantities clamped to 10.
+ */
+export function restoreCartLine(lines: CartLine[], removed: CartLine): CartLine[] {
+  const existing = lines.find((l) => l.id === removed.id);
+  if (existing) {
+    return lines.map((l) =>
+      l.id === removed.id ? { ...l, qty: clampQty(l.qty + removed.qty) } : l
+    );
+  }
+  return [...lines, { ...removed, qty: clampQty(removed.qty) }];
+}

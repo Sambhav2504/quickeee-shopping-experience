@@ -11,6 +11,7 @@ import {
   getFreeDeliveryMessage,
   makeCartLineId,
   mergeVariantChange,
+  restoreCartLine,
 } from "./pricing";
 
 const NOW = new Date("2026-12-19T14:00:00Z");
@@ -249,5 +250,19 @@ describe("pricing engine", () => {
       expect(product.mrp).toBeGreaterThanOrEqual(product.price);
       expect(product.sizes.length).toBeGreaterThan(0);
     }
+  });
+
+  it("restores a removed line and clamps merged quantity to 10 on Undo", () => {
+    const removed: CartLine = {
+      id: makeCartLineId("tee-noir-hanger", "M"),
+      productId: "tee-noir-hanger",
+      size: "M",
+      qty: 4,
+    };
+    expect(restoreCartLine([], removed)).toEqual([removed]);
+
+    const existing: CartLine[] = [{ ...removed, qty: 8 }];
+    const merged = restoreCartLine(existing, removed);
+    expect(merged).toEqual([{ ...removed, qty: 10 }]);
   });
 });

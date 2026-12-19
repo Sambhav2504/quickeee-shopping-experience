@@ -10,11 +10,19 @@ export function PriceBreakdown({
   pricing,
   heading = "Price breakdown",
 }: PriceBreakdownProps) {
+  const totalSavings = pricing.productDiscount + pricing.couponDiscount;
+
   return (
     <div className="border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5">
       <h2 className="text-sm font-semibold text-[var(--text-primary)]">
         {heading}
       </h2>
+
+      {totalSavings > 0 && (
+        <p className="mt-3 bg-[var(--accent-lime)] px-3 py-2 text-xs font-semibold text-[var(--text-primary)]">
+          You&apos;re saving {formatINR(totalSavings)} on this order.
+        </p>
+      )}
 
       <dl className="mt-3 space-y-2.5 text-sm">
         <div className="flex items-center justify-between gap-2">

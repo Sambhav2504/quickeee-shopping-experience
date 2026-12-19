@@ -18,6 +18,7 @@ export function BagPage() {
   const updateQty = useShoppingStore((s) => s.updateQty);
   const changeVariant = useShoppingStore((s) => s.changeVariant);
   const removeLine = useShoppingStore((s) => s.removeLine);
+  const restoreLine = useShoppingStore((s) => s.restoreLine);
   const removeCoupon = useShoppingStore((s) => s.removeCoupon);
   const clearCouponRemovalNotice = useShoppingStore(
     (s) => s.clearCouponRemovalNotice
@@ -99,8 +100,20 @@ export function BagPage() {
                       onUpdateQty={updateQty}
                       onChangeVariant={changeVariant}
                       onRemove={(id) => {
+                        const removed = cart.find((l) => l.id === id);
                         removeLine(id);
-                        toast("Removed from bag");
+                        if (removed) {
+                          toast("Removed from bag.", {
+                            duration: 5000,
+                            action: {
+                              label: "Undo",
+                              onClick: () => {
+                                restoreLine(removed);
+                                toast.success("Item restored to bag.");
+                              },
+                            },
+                          });
+                        }
                       }}
                     />
                   );
