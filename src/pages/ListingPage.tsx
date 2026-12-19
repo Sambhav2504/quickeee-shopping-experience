@@ -6,10 +6,14 @@ import { AppShell } from "../components/layout/AppShell";
 import { ProductCard } from "../components/products/ProductCard";
 import { ProductSkeleton } from "../components/products/ProductSkeleton";
 import { VariantSheet } from "../components/products/VariantSheet";
-import { CATEGORIES, VALID_CATEGORY_SLUGS } from "../data/categories";
+import {
+  CATEGORIES,
+  VALID_CATEGORY_SLUGS,
+  VIBE_OPTIONS,
+} from "../data/categories";
 import { PRODUCTS } from "../data/products";
 import { useShoppingStore } from "../store/shoppingStore";
-import type { Product, SortOption } from "../types/shopping";
+import type { Product, ProductVibe, SortOption } from "../types/shopping";
 import { getDiscountPercent } from "../utils/pricing";
 
 const ALL_SIZE_FILTERS = ["S", "M", "L", "XL", "UK 8", "UK 9", "30", "32", "One size"];
@@ -25,6 +29,7 @@ export function ListingPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [sortBy, setSortBy] = useState<SortOption>("featured");
   const [selectedSizeFilter, setSelectedSizeFilter] = useState<string | null>(null);
+  const [selectedVibe, setSelectedVibe] = useState<ProductVibe | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [savedOnly, setSavedOnly] = useState(false);
   const [sheetProduct, setSheetProduct] = useState<Product | null>(null);
@@ -60,7 +65,11 @@ export function ListingPage() {
       ? searched.filter((p) => p.sizes.includes(selectedSizeFilter))
       : searched;
 
-    const sorted = [...sized];
+    const vibed = selectedVibe
+      ? sized.filter((p) => p.vibes?.includes(selectedVibe))
+      : sized;
+
+    const sorted = [...vibed];
     if (sortBy === "price-asc") {
       sorted.sort((a, b) => a.price - b.price);
     } else if (sortBy === "price-desc") {
@@ -72,7 +81,7 @@ export function ListingPage() {
       );
     }
     return sorted;
-  }, [activeSlug, savedOnly, wishlist, searchQuery, selectedSizeFilter, sortBy]);
+  }, [activeSlug, savedOnly, wishlist, searchQuery, selectedSizeFilter, selectedVibe, sortBy]);
 
   if (category && !VALID_CATEGORY_SLUGS.has(category)) {
     return <Navigate to="/" replace />;
@@ -100,14 +109,14 @@ export function ListingPage() {
   return (
     <AppShell>
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
-        {activeSlug === "all" ? (
+        {activeSlug === "all" && categoryConfig ? (
           <section
             aria-label="Featured collection"
             className="grid grid-cols-1 items-end gap-6 border-b border-[var(--border-subtle)] pb-8 lg:grid-cols-[1.2fr_1fr] lg:gap-10 lg:pb-12"
           >
             <div>
               <span className="inline-block bg-[var(--accent-lime)] px-2.5 py-1 text-xs font-semibold text-[var(--text-primary)]">
-                New season drop • 60-min mock delivery
+                {categoryConfig.eyebrow}
               </span>
               <h1 className="mt-4 font-display text-5xl leading-[0.95] tracking-tight sm:text-7xl lg:text-[5.25rem]">
                 Curated drops,
@@ -115,8 +124,7 @@ export function ListingPage() {
                 delivered fast.
               </h1>
               <p className="mt-4 max-w-lg text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-                {categoryConfig?.description} Free delivery on orders above
-                ₹999, easy size edits, and transparent pricing.
+                {categoryConfig.description}
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <a
@@ -137,30 +145,47 @@ export function ListingPage() {
             <div className="hidden grid-cols-2 gap-3 lg:grid">
               <div className="aspect-[4/5] overflow-hidden border border-[var(--border-subtle)] bg-[#ECEAE3]">
                 <img
-                  src="/products/out-cocoa-hoodie-lifestyle.webp"
-                  alt="Model wearing heavyweight cocoa oversized hoodie in studio"
+                  src={categoryConfig.heroImage}
+                  alt={categoryConfig.heroAlt}
                   className="h-full w-full object-cover object-center"
                 />
               </div>
-              <div className="mt-6 aspect-[4/5] overflow-hidden border border-[var(--border-subtle)] bg-[#ECEAE3]">
-                <img
-                  src="/products/btm-charcoal-wide-lifestyle.webp"
-                  alt="Model wearing wide-leg stone-ivory tailored trousers and olive shirt in warm studio"
-                  className="h-full w-full object-cover object-center"
-                />
-              </div>
+              {categoryConfig.secondaryHeroImage && (
+                <div className="mt-6 aspect-[4/5] overflow-hidden border border-[var(--border-subtle)] bg-[#ECEAE3]">
+                  <img
+                    src={categoryConfig.secondaryHeroImage}
+                    alt={categoryConfig.secondaryHeroAlt ?? ""}
+                    className="h-full w-full object-cover object-center"
+                  />
+                </div>
+              )}
             </div>
           </section>
-        ) : (
-          <div className="border-b border-[var(--border-subtle)] pb-6">
-            <h1 className="font-display text-5xl leading-tight tracking-tight sm:text-6xl">
-              {categoryConfig?.title ?? "The Edit"}
-            </h1>
-            <p className="mt-2 max-w-xl text-sm text-[var(--text-secondary)] sm:text-base">
-              {categoryConfig?.description}
-            </p>
-          </div>
-        )}
+        ) : categoryConfig ? (
+          <section
+            aria-label={`${categoryConfig.title} collection`}
+            className="grid grid-cols-1 items-center gap-6 border-b border-[var(--border-subtle)] pb-8 sm:grid-cols-[1.2fr_260px] lg:grid-cols-[1.4fr_320px]"
+          >
+            <div>
+              <span className="inline-block bg-[var(--accent-lime)] px-2.5 py-1 text-xs font-semibold text-[var(--text-primary)]">
+                {categoryConfig.eyebrow}
+              </span>
+              <h1 className="mt-3 font-display text-5xl leading-none tracking-tight sm:text-6xl lg:text-7xl">
+                {categoryConfig.title}
+              </h1>
+              <p className="mt-3 max-w-lg text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+                {categoryConfig.description}
+              </p>
+            </div>
+            <div className="aspect-[4/5] w-full max-w-[260px] overflow-hidden border border-[var(--border-subtle)] bg-[#ECEAE3] sm:max-w-none">
+              <img
+                src={categoryConfig.heroImage}
+                alt={categoryConfig.heroAlt}
+                className="h-full w-full object-cover object-center"
+              />
+            </div>
+          </section>
+        ) : null}
 
         <div id="catalogue" className="scroll-mt-20 space-y-4 pt-6">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -231,6 +256,43 @@ export function ListingPage() {
                 </button>
               )}
             </div>
+          </div>
+
+          {/* Shop by vibe filter row */}
+          <div className="flex flex-wrap items-center gap-2 border-t border-[var(--border-subtle)] pt-3">
+            <span className="text-xs font-medium text-[var(--text-secondary)]">
+              Shop by vibe:
+            </span>
+            <button
+              type="button"
+              aria-pressed={selectedVibe === null}
+              onClick={() => setSelectedVibe(null)}
+              className={`min-h-9 border px-3 text-xs font-medium transition-colors ${
+                selectedVibe === null
+                  ? "border-[var(--text-primary)] bg-[var(--text-primary)] text-white"
+                  : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--text-primary)]"
+              }`}
+            >
+              All vibes
+            </button>
+            {VIBE_OPTIONS.map((vibe) => {
+              const active = selectedVibe === vibe.value;
+              return (
+                <button
+                  key={vibe.value}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setSelectedVibe(active ? null : vibe.value)}
+                  className={`min-h-9 border px-3 text-xs font-medium transition-colors ${
+                    active
+                      ? "border-[var(--text-primary)] bg-[var(--accent-lime)] text-[var(--text-primary)]"
+                      : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--text-primary)]"
+                  }`}
+                >
+                  {vibe.label}
+                </button>
+              );
+            })}
           </div>
         </div>
 
@@ -315,6 +377,7 @@ export function ListingPage() {
                 type="button"
                 onClick={() => {
                   setSelectedSizeFilter(null);
+                  setSelectedVibe(null);
                   setSearchQuery("");
                   setSavedOnly(false);
                   setSortBy("featured");
