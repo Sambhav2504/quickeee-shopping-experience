@@ -149,3 +149,25 @@ export function sanitizeOrderSnapshot(raw: unknown): OrderSnapshot | null {
 
   return o as unknown as OrderSnapshot;
 }
+
+export function sanitizeWishlist(
+  raw: unknown,
+  products: Product[] = PRODUCTS
+): string[] {
+  if (!Array.isArray(raw)) return [];
+  const validIds = new Set(products.map((p) => p.id));
+  const unique = new Set<string>();
+  for (const item of raw) {
+    if (typeof item === "string" && validIds.has(item)) {
+      unique.add(item);
+    }
+  }
+  return Array.from(unique);
+}
+
+export function toggleWishlistId(wishlist: string[], productId: string): string[] {
+  if (wishlist.includes(productId)) {
+    return wishlist.filter((id) => id !== productId);
+  }
+  return [...wishlist, productId];
+}

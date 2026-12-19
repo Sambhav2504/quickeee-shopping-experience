@@ -22,6 +22,8 @@ import {
   sanitizeCart,
   sanitizeCouponCode,
   sanitizeOrderSnapshot,
+  sanitizeWishlist,
+  toggleWishlistId,
 } from "../utils/storage";
 
 export const STORAGE_KEYS = {
@@ -29,6 +31,8 @@ export const STORAGE_KEYS = {
   coupon: "quickeee:v1:coupon",
   address: "quickeee:v1:address",
   lastOrder: "quickeee:v1:lastOrder",
+  wishlist: "quickeee:v1:wishlist",
+  lastPaymentMethod: "quickeee:v1:lastPaymentMethod",
 } as const;
 
 function safeReadJSON<T>(key: string): T | null {
@@ -92,6 +96,7 @@ export type ShoppingStoreState = {
   addresses: Address[];
   selectedAddressId: string | null;
   lastOrder: OrderSnapshot | null;
+  wishlist: string[];
   couponRemovalNotice: string | null;
 
   addToBag: (productId: string, size: string, qty?: number) => { ok: boolean; merged: boolean };
@@ -110,6 +115,8 @@ export type ShoppingStoreState = {
 
   setLastOrder: (snapshot: OrderSnapshot) => void;
   completeContinueShopping: () => void;
+
+  toggleWishlist: (productId: string) => boolean;
 };
 
 function getInitialState() {
@@ -121,6 +128,7 @@ function getInitialState() {
     safeReadJSON<unknown>(STORAGE_KEYS.address)
   );
   const lastOrder = sanitizeOrderSnapshot(safeReadJSON<unknown>(STORAGE_KEYS.lastOrder));
+  const wishlist = sanitizeWishlist(safeReadJSON<unknown>(STORAGE_KEYS.wishlist));
 
   return {
     cart,
@@ -128,6 +136,7 @@ function getInitialState() {
     addresses,
     selectedAddressId,
     lastOrder,
+    wishlist,
     couponRemovalNotice: removalNotice,
   };
 }
@@ -317,5 +326,14 @@ export const useShoppingStore = create<ShoppingStoreState>((set, get) => ({
       lastOrder: null,
       couponRemovalNotice: null,
     });
+  },
+
+  toggleWishlist: (productId) => {
+    const productExists = PRODUCTS.some((p) => p.id === productId);
+    if (!productExists) return false;
+    const nextWishlist = toggleWishlistId(get().wishlist, productId);
+    safeWriteJSON(STORAGE_KEYS.wishlist, nextWishlist);
+    set({ wishlist: nextWishlist });
+    return nextWishlist.includes(productId);
   },
 }));

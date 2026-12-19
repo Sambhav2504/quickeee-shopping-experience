@@ -19,6 +19,8 @@ export function BagPage() {
   const changeVariant = useShoppingStore((s) => s.changeVariant);
   const removeLine = useShoppingStore((s) => s.removeLine);
   const restoreLine = useShoppingStore((s) => s.restoreLine);
+  const wishlist = useShoppingStore((s) => s.wishlist);
+  const toggleWishlist = useShoppingStore((s) => s.toggleWishlist);
   const removeCoupon = useShoppingStore((s) => s.removeCoupon);
   const clearCouponRemovalNotice = useShoppingStore(
     (s) => s.clearCouponRemovalNotice
@@ -111,6 +113,22 @@ export function BagPage() {
                                 restoreLine(removed);
                                 toast.success("Item restored to bag.");
                               },
+                            },
+                          });
+                        }
+                      }}
+                      onMoveToWishlist={(lineId, productId) => {
+                        const removed = cart.find((l) => l.id === lineId);
+                        if (!wishlist.includes(productId)) {
+                          toggleWishlist(productId);
+                        }
+                        removeLine(lineId);
+                        if (removed) {
+                          toast.success("Moved to wishlist.", {
+                            duration: 5000,
+                            action: {
+                              label: "Undo",
+                              onClick: () => restoreLine(removed),
                             },
                           });
                         }

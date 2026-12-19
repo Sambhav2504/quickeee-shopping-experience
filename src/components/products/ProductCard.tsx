@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react";
+import { Heart, Plus } from "lucide-react";
 import type { Product } from "../../types/shopping";
 import { formatINR } from "../../utils/formatting";
 import { getDiscountPercent } from "../../utils/pricing";
@@ -7,12 +7,16 @@ import { ProductImage } from "./ProductImage";
 type ProductCardProps = {
   product: Product;
   onAddClick: (product: Product) => void;
+  isSaved?: boolean;
+  onToggleSave?: (productId: string) => void;
   eager?: boolean;
 };
 
 export function ProductCard({
   product,
   onAddClick,
+  isSaved = false,
+  onToggleSave,
   eager = false,
 }: ProductCardProps) {
   const discount = getDiscountPercent(product.price, product.mrp);
@@ -33,6 +37,24 @@ export function ProductCard({
           <span className="absolute left-2.5 top-2.5 bg-[var(--accent-lime)] px-2 py-0.5 text-[11px] font-semibold capitalize tracking-wide text-[var(--text-primary)]">
             {product.badges[0]}
           </span>
+        )}
+        {onToggleSave && (
+          <button
+            type="button"
+            onClick={() => onToggleSave(product.id)}
+            aria-label={
+              isSaved
+                ? `Remove ${product.name} from saved items`
+                : `Save ${product.name} to wishlist`
+            }
+            aria-pressed={isSaved}
+            className="absolute right-2 top-2 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--bg-surface)]/90 text-[var(--text-primary)] shadow-sm transition-colors hover:bg-[var(--bg-surface)]"
+          >
+            <Heart
+              className={`h-4 w-4 ${isSaved ? "fill-[#191919] text-[#191919]" : ""}`}
+              aria-hidden="true"
+            />
+          </button>
         )}
       </div>
 

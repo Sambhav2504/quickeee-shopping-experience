@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
+import { Heart, Search, X } from "lucide-react";
 import { toast } from "sonner";
 import { AppShell } from "../components/layout/AppShell";
 import { ProductCard } from "../components/products/ProductCard";
@@ -18,10 +19,14 @@ export function ListingPage() {
   const activeSlug = category ?? "all";
 
   const addToBag = useShoppingStore((s) => s.addToBag);
+  const wishlist = useShoppingStore((s) => s.wishlist);
+  const toggleWishlist = useShoppingStore((s) => s.toggleWishlist);
 
   const [isLoading, setIsLoading] = useState(true);
   const [sortBy, setSortBy] = useState<SortOption>("featured");
   const [selectedSizeFilter, setSelectedSizeFilter] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [savedOnly, setSavedOnly] = useState(false);
   const [sheetProduct, setSheetProduct] = useState<Product | null>(null);
 
   useEffect(() => {
@@ -38,9 +43,22 @@ export function ListingPage() {
         ? PRODUCTS
         : PRODUCTS.filter((p) => p.category === activeSlug);
 
-    const sized = selectedSizeFilter
-      ? base.filter((p) => p.sizes.includes(selectedSizeFilter))
+    const savedFiltered = savedOnly
+      ? base.filter((p) => wishlist.includes(p.id))
       : base;
+
+    const q = searchQuery.trim().toLowerCase();
+    const searched = q
+      ? savedFiltered.filter(
+          (p) =>
+            p.name.toLowerCase().includes(q) ||
+            p.brand.toLowerCase().includes(q)
+        )
+      : savedFiltered;
+
+    const sized = selectedSizeFilter
+      ? searched.filter((p) => p.sizes.includes(selectedSizeFilter))
+      : searched;
 
     const sorted = [...sized];
     if (sortBy === "price-asc") {
@@ -54,7 +72,7 @@ export function ListingPage() {
       );
     }
     return sorted;
-  }, [activeSlug, selectedSizeFilter, sortBy]);
+  }, [activeSlug, savedOnly, wishlist, searchQuery, selectedSizeFilter, sortBy]);
 
   if (category && !VALID_CATEGORY_SLUGS.has(category)) {
     return <Navigate to="/" replace />;
@@ -144,30 +162,76 @@ export function ListingPage() {
           </div>
         )}
 
-        <div id="catalogue" className="scroll-mt-20 pt-6">
-          <nav
-            aria-label="Product categories"
-            className="flex gap-2 overflow-x-auto pb-1"
-          >
-            {CATEGORIES.map((cat) => {
-              const active = cat.slug === activeSlug;
-              const to = cat.slug === "all" ? "/" : `/c/${cat.slug}`;
-              return (
-                <Link
-                  key={cat.slug}
-                  to={to}
-                  aria-current={active ? "page" : undefined}
-                  className={`inline-flex min-h-11 shrink-0 items-center border px-4 text-sm font-medium transition-colors ${
-                    active
-                      ? "border-[var(--text-primary)] bg-[var(--text-primary)] text-white"
-                      : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--text-primary)]"
-                  }`}
+        <div id="catalogue" className="scroll-mt-20 space-y-4 pt-6">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <nav
+              aria-label="Product categories"
+              className="flex gap-2 overflow-x-auto pb-1"
+            >
+              {CATEGORIES.map((cat) => {
+                const active = cat.slug === activeSlug;
+                const to = cat.slug === "all" ? "/" : `/c/${cat.slug}`;
+                return (
+                  <Link
+                    key={cat.slug}
+                    to={to}
+                    aria-current={active ? "page" : undefined}
+                    className={`inline-flex min-h-11 shrink-0 items-center border px-4 text-sm font-medium transition-colors ${
+                      active
+                        ? "border-[var(--text-primary)] bg-[var(--text-primary)] text-white"
+                        : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--text-primary)]"
+                    }`}
+                  >
+                    {cat.label}
+                  </Link>
+                );
+              })}
+              <button
+                type="button"
+                aria-pressed={savedOnly}
+                onClick={() => setSavedOnly((v) => !v)}
+                className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 border px-4 text-sm font-medium transition-colors ${
+                  savedOnly
+                    ? "border-[var(--text-primary)] bg-[var(--accent-lime)] text-[var(--text-primary)]"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--text-primary)]"
+                }`}
+              >
+                <Heart
+                  className={`h-3.5 w-3.5 ${savedOnly ? "fill-[#191919]" : ""}`}
+                  aria-hidden="true"
+                />
+                Saved ({wishlist.length})
+              </button>
+            </nav>
+
+            <div className="relative w-full sm:w-64">
+              <Search
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-secondary)]"
+                aria-hidden="true"
+              />
+              <label htmlFor="product-search" className="sr-only">
+                Search by name or brand
+              </label>
+              <input
+                id="product-search"
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search name or brand..."
+                className="min-h-11 w-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] pl-9 pr-9 text-sm text-[var(--text-primary)] focus:border-[var(--text-primary)]"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  aria-label="Clear search"
+                  className="absolute right-1 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 >
-                  {cat.label}
-                </Link>
-              );
-            })}
-          </nav>
+                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+              )}
+            </div>
+          </div>
         </div>
 
         <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -251,6 +315,8 @@ export function ListingPage() {
                 type="button"
                 onClick={() => {
                   setSelectedSizeFilter(null);
+                  setSearchQuery("");
+                  setSavedOnly(false);
                   setSortBy("featured");
                 }}
                 className="mt-5 inline-flex min-h-11 items-center justify-center bg-[var(--text-primary)] px-6 text-sm font-semibold text-white hover:bg-black"
@@ -265,6 +331,13 @@ export function ListingPage() {
                   key={product.id}
                   product={product}
                   onAddClick={handleCardAdd}
+                  isSaved={wishlist.includes(product.id)}
+                  onToggleSave={(id) => {
+                    const nowSaved = toggleWishlist(id);
+                    toast(
+                      nowSaved ? "Saved to wishlist." : "Removed from wishlist."
+                    );
+                  }}
                   eager={index < 4}
                 />
               ))}

@@ -5,6 +5,8 @@ import {
   sanitizeCart,
   sanitizeCouponCode,
   sanitizeOrderSnapshot,
+  sanitizeWishlist,
+  toggleWishlistId,
 } from "./storage";
 
 describe("storage sanitizers", () => {
@@ -78,5 +80,21 @@ describe("storage sanitizers", () => {
     expect(sanitizeOrderSnapshot({ ...valid, lines: [] })).toBeNull();
     expect(sanitizeOrderSnapshot({ ...valid, breakdown: { payable: "bad" } })).toBeNull();
     expect(sanitizeOrderSnapshot("corrupted")).toBeNull();
+  });
+
+  it("sanitizes wishlist IDs and toggles items cleanly", () => {
+    const clean = sanitizeWishlist(
+      ["tee-noir-hanger", "unknown-id", 42, "tee-noir-hanger", "cap-noir-mono"],
+      PRODUCTS
+    );
+    expect(clean).toEqual(["tee-noir-hanger", "cap-noir-mono"]);
+    expect(sanitizeWishlist("not-an-array", PRODUCTS)).toEqual([]);
+
+    expect(toggleWishlistId(clean, "snk-mesh-runner")).toEqual([
+      "tee-noir-hanger",
+      "cap-noir-mono",
+      "snk-mesh-runner",
+    ]);
+    expect(toggleWishlistId(clean, "tee-noir-hanger")).toEqual(["cap-noir-mono"]);
   });
 });
