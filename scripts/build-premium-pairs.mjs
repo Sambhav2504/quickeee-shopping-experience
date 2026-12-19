@@ -26,8 +26,8 @@ const ITEMS = [
     photographer: "Jimmy Chen",
     page: "https://www.pexels.com/photo/man-wearing-oversized-clothes-in-a-studio-18584221/",
     dl: "https://images.pexels.com/photos/18584221/pexels-photo-18584221.jpeg?cs=srgb&dl=pexels-jimmy-chen-746816442-18584221.jpg&fm=jpg",
-    crop: { cx: 0.5, cy: 0.45, wFrac: 0.62 },
-    cropDesc: "Torso crop of off-white boxy oversized tee (upper-middle center)",
+    crop: { cx: 0.50, cy: 0.56, wFrac: 0.44 },
+    cropDesc: "Product-only torso crop below neck of boxy white oversized tee",
   },
   {
     slug: "tee-chalk-relaxed",
@@ -53,8 +53,8 @@ const ITEMS = [
     photographer: "Monstera Production",
     page: "https://www.pexels.com/photo/black-man-in-t-shirt-and-pants-in-studio-6311551/",
     dl: "https://images.pexels.com/photos/6311551/pexels-photo-6311551.jpeg?cs=srgb&dl=pexels-gabby-k-6311551.jpg&fm=jpg",
-    crop: { cx: 0.5, cy: 0.44, wFrac: 0.60 },
-    cropDesc: "Back/torso crop of muted heather-grey oversized tee (upper-middle center)",
+    crop: { cx: 0.50, cy: 0.57, wFrac: 0.50 },
+    cropDesc: "Product-only back torso crop below neck of sage-grey oversized tee",
   },
 
   // SNEAKERS (4)
@@ -102,8 +102,8 @@ const ITEMS = [
     photographer: "MART PRODUCTION",
     page: "https://www.pexels.com/photo/woman-in-white-crew-neck-t-shirt-and-blue-denim-jeans-wearing-white-cap-9558777/",
     dl: "https://images.pexels.com/photos/9558777/pexels-photo-9558777.jpeg?cs=srgb&dl=pexels-mart-production-9558777.jpg&fm=jpg",
-    crop: { cx: 0.5, cy: 0.22, wFrac: 0.50 },
-    cropDesc: "Upper studio crop focusing on white and black two-tone trucker cap",
+    crop: { cx: 0.50, cy: 0.11, wFrac: 0.36 },
+    cropDesc: "Tight upper crop isolating white and black two-tone trucker cap",
   },
   {
     slug: "cap-matte-black",
@@ -111,8 +111,8 @@ const ITEMS = [
     photographer: "MART PRODUCTION",
     page: "https://www.pexels.com/photo/man-in-white-crew-neck-shirt-wearing-black-cap-9558255/",
     dl: "https://images.pexels.com/photos/9558255/pexels-photo-9558255.jpeg?cs=srgb&dl=pexels-mart-production-9558255.jpg&fm=jpg",
-    crop: { cx: 0.26, cy: 0.20, wFrac: 0.62 },
-    cropDesc: "Upper-left studio crop focusing on plain blank white and black mesh trucker cap",
+    crop: { cx: 0.24, cy: 0.11, wFrac: 0.48 },
+    cropDesc: "Tight upper-left crop isolating blank white and black mesh trucker cap",
   },
 
   // BOTTOMS (3)
@@ -151,8 +151,8 @@ const ITEMS = [
     photographer: "Alina Rossoshanska",
     page: "https://www.pexels.com/photo/studio-shot-of-model-wearing-hoodie-and-sneakers-16983058/",
     dl: "https://images.pexels.com/photos/16983058/pexels-photo-16983058.jpeg?cs=srgb&dl=pexels-alina-rossoshanska-338724645-16983058.jpg&fm=jpg",
-    crop: { cx: 0.42, cy: 0.36, wFrac: 0.62 },
-    cropDesc: "Torso crop focusing on heavyweight cocoa oversized hoodie",
+    crop: { cx: 0.44, cy: 0.49, wFrac: 0.42 },
+    cropDesc: "Product-only torso crop below chin of heavyweight cocoa hoodie",
   },
   {
     slug: "out-noir-leather",
@@ -160,8 +160,8 @@ const ITEMS = [
     photographer: "Sandi Yudha",
     page: "https://www.pexels.com/photo/stylish-woman-in-leather-jacket-seated-on-stool-33847264/",
     dl: "https://images.pexels.com/photos/33847264/pexels-photo-33847264.jpeg?cs=srgb&dl=pexels-sandiyp-33847264.jpg&fm=jpg",
-    crop: { cx: 0.5, cy: 0.48, wFrac: 0.62 },
-    cropDesc: "Torso crop focusing on matte black relaxed leather jacket",
+    crop: { cx: 0.50, cy: 0.55, wFrac: 0.50 },
+    cropDesc: "Product-only torso crop below chin of matte black leather jacket",
   },
 ];
 
