@@ -22,7 +22,12 @@ export function ProductCard({
   onToggleSave,
   eager = false,
 }: ProductCardProps) {
-  const [showLifestyle, setShowLifestyle] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  // Explicit user override so clicking "Product" / "On model" works even while cursor stays hovered.
+  const [manualView, setManualView] = useState<"product" | "lifestyle" | null>(
+    null
+  );
+
   const discount = getDiscountPercent(product.price, product.mrp);
   const isOneSize =
     product.sizes.length === 1 && product.sizes[0].toLowerCase() === "one size";
@@ -31,21 +36,37 @@ export function ProductCard({
     ? Math.min(...Object.values(product.stock))
     : null;
 
+  const showingLifestyle = hasLifestyle
+    ? manualView !== null
+      ? manualView === "lifestyle"
+      : hovered
+    : false;
+
+  const handleToggleView = () => {
+    if (!hasLifestyle) return;
+    setManualView(showingLifestyle ? "product" : "lifestyle");
+  };
+
   return (
-    <article className="group animate-fade-in flex flex-col bg-transparent">
+    <article
+      className="group animate-fade-in flex flex-col bg-transparent"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => {
+        setHovered(false);
+        setManualView(null);
+      }}
+    >
       {/* Borderless sharp 4:5 editorial image frame floating directly on canvas */}
       <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#ECEAE3]">
         <button
           type="button"
-          onClick={() => {
-            if (hasLifestyle) setShowLifestyle((v) => !v);
-          }}
+          onClick={handleToggleView}
           aria-label={
             hasLifestyle
               ? `${product.name}: ${
-                  showLifestyle
-                    ? "showing on-model view, tap for product view"
-                    : "showing product view, tap for on-model view"
+                  showingLifestyle
+                    ? "showing on-model view, click for product view"
+                    : "showing product view, click for on-model view"
                 }`
               : product.name
           }
@@ -59,13 +80,11 @@ export function ProductCard({
             className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
           />
 
-          {/* Lifestyle full on-model frame: smooth crossfade + gentle settle on hover or toggle */}
+          {/* Lifestyle full on-model frame: controlled strictly by showingLifestyle */}
           {hasLifestyle && (
             <div
               className={`absolute inset-0 transition-opacity duration-500 ease-out motion-reduce:transition-none ${
-                showLifestyle
-                  ? "opacity-100"
-                  : "opacity-0 group-hover:opacity-100"
+                showingLifestyle ? "opacity-100" : "opacity-0"
               }`}
             >
               <ProductImage
@@ -106,7 +125,7 @@ export function ProductCard({
                 : `Save ${product.name} to wishlist`
             }
             aria-pressed={isSaved}
-            className="absolute right-2 top-2 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--bg-surface)]/85 text-[var(--text-primary)] backdrop-blur-xs transition-opacity hover:bg-[var(--bg-surface)]"
+            className="absolute right-2 top-2 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--bg-surface)]/85 text-[var(--text-primary)] backdrop-blur-xs transition-colors hover:bg-[var(--bg-surface)]"
           >
             <Heart
               strokeWidth={1.5}
@@ -116,27 +135,32 @@ export function ProductCard({
           </button>
         )}
 
-        {/* Accessible On model / Product toggle pill (positioned above hover quick-add bar) */}
+        {/* Explicit On model / Product toggle pill — always works on click or tap */}
         {hasLifestyle && (
           <button
             type="button"
-            onClick={() => setShowLifestyle((v) => !v)}
-            aria-pressed={showLifestyle}
+            onClick={(e) => {
+              e.stopPropagation();
+              handleToggleView();
+            }}
+            aria-pressed={showingLifestyle}
             aria-label={
-              showLifestyle
+              showingLifestyle
                 ? `Show product close-up for ${product.name}`
-                : `Show lifestyle on-model view for ${product.name}`
+                : `Show on-model view for ${product.name}`
             }
-            className="absolute bottom-2.5 right-2.5 z-10 inline-flex h-7 items-center gap-1 rounded-full bg-[var(--bg-surface)]/90 px-2.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--text-primary)] backdrop-blur-xs transition-all duration-300 group-hover:bottom-12 hover:bg-[var(--bg-surface)] motion-reduce:transition-none"
+            className={`absolute right-2.5 z-10 inline-flex h-7 items-center gap-1 rounded-full bg-[var(--bg-surface)]/92 px-2.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--text-primary)] shadow-xs backdrop-blur-xs transition-all duration-300 hover:bg-[var(--bg-surface)] motion-reduce:transition-none ${
+              hovered && onQuickAddSize ? "bottom-12" : "bottom-2.5"
+            }`}
           >
             <Eye className="h-3 w-3" aria-hidden="true" />
-            <span>{showLifestyle ? "Product" : "On model"}</span>
+            <span>{showingLifestyle ? "Product" : "On model"}</span>
           </button>
         )}
 
         {/* Desktop hover quick-size / quick-add micro-bar (Glossier-inspired) */}
         {onQuickAddSize && (
-          <div className="absolute inset-x-0 bottom-0 hidden translate-y-full border-t border-[var(--text-primary)]/15 bg-[var(--bg-surface)]/95 p-2 backdrop-blur-sm transition-transform duration-300 ease-out group-hover:translate-y-0 motion-reduce:transition-none md:block">
+          <div className="absolute inset-x-0 bottom-0 z-10 hidden translate-y-full border-t border-[var(--text-primary)]/15 bg-[var(--bg-surface)]/95 p-2 backdrop-blur-sm transition-transform duration-300 ease-out group-hover:translate-y-0 motion-reduce:transition-none md:block">
             {isOneSize ? (
               <button
                 type="button"

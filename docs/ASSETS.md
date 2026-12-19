@@ -28,4 +28,5 @@ All **32 product images** (16 products × 2 views: `primary` + `lifestyle`) were
 ## Editorial Intro Campaign Hero
 | Filename | Source Photo Page URL | Photographer | Licence | Notes |
 |---|---|---|---|---|
-| `public/hero/intro-campaign.webp` | https://www.pexels.com/photo/women-in-suits-4646886/ | KATRIN BOLOVTSOVA | Pexels License | Full-bleed landscape hero (`6720×4480` original → `1920×1200` WebP, quality `82`, cohesive warm editorial grade) |
+| `public/hero/intro-campaign.webp` | https://www.pexels.com/photo/women-in-suits-4646886/ | KATRIN BOLOVTSOVA | Pexels License | Full-bleed landscape hero poster (`6720×4480` original → `1920×1200` WebP, quality `82`, cohesive warm editorial grade) |
+| `public/hero/intro-loop.mp4` | https://www.pexels.com/video/stylish-fashion-shoot-on-urban-streets-39572246/ | picko pictura | Pexels License | 8s 16:9 looping urban streetwear video (`1920×1080` @ 30fps, ~2.78 MB), muted/inline with `intro-campaign.webp` poster fallback |

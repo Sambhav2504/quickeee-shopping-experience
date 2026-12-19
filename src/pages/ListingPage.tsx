@@ -108,33 +108,16 @@ export function ListingPage() {
 
   return (
     <AppShell>
-      {/* Clean focused editorial header — proper un-cropped 4:5 portrait frame on categories */}
+      {/* Blended full-bleed category banner (Peak Design × Glossier seamless fade) */}
       {categoryConfig && (
         <section
           aria-label={`${categoryConfig.title} collection`}
-          className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]"
+          className="relative overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
         >
-          <div
-            className={`mx-auto grid max-w-7xl grid-cols-1 items-center gap-6 px-4 py-8 sm:px-6 sm:py-10 lg:px-8 ${
-              activeSlug === "all"
-                ? ""
-                : "sm:grid-cols-[1fr_240px] lg:grid-cols-[1fr_280px]"
-            }`}
-          >
-            <div className="border-l border-[var(--text-primary)]/35 pl-5">
-              <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--text-secondary)]">
-                {categoryConfig.eyebrow}
-              </span>
-              <h1 className="mt-2 font-display text-5xl leading-none tracking-[-0.03em] sm:text-6xl lg:text-7xl">
-                {categoryConfig.title}
-              </h1>
-              <p className="mt-3 max-w-lg text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-                {categoryConfig.description}
-              </p>
-            </div>
-
-            {activeSlug !== "all" && (
-              <div className="aspect-[4/5] w-full max-w-[240px] overflow-hidden bg-[#ECEAE3] sm:max-w-none">
+          {activeSlug !== "all" ? (
+            <div className="relative min-h-[260px] w-full sm:min-h-[320px] lg:min-h-[360px]">
+              {/* Full-bleed image pinned to right & fading smoothly into #F7F6F2 */}
+              <div className="pointer-events-none absolute inset-y-0 right-0 w-full sm:w-[65%] lg:w-[58%]">
                 <img
                   src={categoryConfig.heroImage}
                   alt={categoryConfig.heroAlt}
@@ -142,9 +125,47 @@ export function ListingPage() {
                     categoryConfig.heroPosition ?? "object-center"
                   }`}
                 />
+                {/* Soft left edge fade so image melts seamlessly into canvas (no hard edge!) */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-r from-[#F7F6F2] via-[#F7F6F2]/65 to-transparent sm:via-[#F7F6F2]/35"
+                />
+                {/* Subtle mobile vertical fade for effortless text readability */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#F7F6F2] via-[#F7F6F2]/30 to-transparent sm:hidden"
+                />
               </div>
-            )}
-          </div>
+
+              <div className="relative z-10 mx-auto flex min-h-[260px] max-w-7xl items-end px-4 py-8 sm:min-h-[320px] sm:items-center sm:px-6 lg:min-h-[360px] lg:px-8">
+                <div className="max-w-lg border-l border-[var(--text-primary)]/40 pl-5 sm:pl-6">
+                  <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--text-secondary)]">
+                    {categoryConfig.eyebrow}
+                  </span>
+                  <h1 className="mt-2 font-display text-5xl leading-none tracking-[-0.03em] text-[var(--text-primary)] sm:text-6xl lg:text-7xl">
+                    {categoryConfig.title}
+                  </h1>
+                  <p className="mt-3 max-w-md text-sm leading-relaxed text-[var(--text-primary)]/80 sm:text-base">
+                    {categoryConfig.description}
+                  </p>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+              <div className="border-l border-[var(--text-primary)]/35 pl-5">
+                <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--text-secondary)]">
+                  {categoryConfig.eyebrow}
+                </span>
+                <h1 className="mt-2 font-display text-5xl leading-none tracking-[-0.03em] sm:text-6xl lg:text-7xl">
+                  {categoryConfig.title}
+                </h1>
+                <p className="mt-3 max-w-lg text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+                  {categoryConfig.description}
+                </p>
+              </div>
+            </div>
+          )}
         </section>
       )}
 
