@@ -27,7 +27,7 @@ export function ProductCard({
   const hasLifestyle = Boolean(product.images.lifestyle);
 
   return (
-    <article className="group flex flex-col border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+    <article className="group animate-fade-in flex flex-col border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
       <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#ECEAE3]">
         {/* Primary item-focused crop (default) */}
         <button

@@ -7,6 +7,7 @@ import type {
   Coupon,
   OrderSnapshot,
 } from "../types/shopping";
+import { formatINR } from "../utils/formatting";
 import {
   clampQty,
   computePricing,
@@ -276,7 +277,7 @@ export const useShoppingStore = create<ShoppingStoreState>((set, get) => ({
     set({ couponCode: coupon.code, couponRemovalNotice: null });
     return {
       ok: true,
-      message: `Code applied. You saved ₹${evaluation.discount.toLocaleString("en-IN")}.`,
+      message: `Code applied. You saved ${formatINR(evaluation.discount)}.`,
     };
   },
 

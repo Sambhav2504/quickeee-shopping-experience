@@ -75,10 +75,10 @@ export function SuccessPage() {
     <AppShell>
       <div className="mx-auto max-w-2xl px-4 py-8 sm:px-6 sm:py-12">
         <div className="border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 text-center sm:p-8">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[var(--accent-lime)] text-[var(--text-primary)]">
+          <div className="animate-pop-in mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[var(--accent-lime)] text-[var(--text-primary)]">
             <CheckCircle2 className="h-9 w-9" aria-hidden="true" />
           </div>
-          <h1 className="mt-4 font-display text-4xl leading-tight sm:text-5xl">
+          <h1 className="mt-4 font-display text-5xl leading-none tracking-tight sm:text-6xl">
             Order Confirmed
           </h1>
           <p className="mt-1.5 text-sm text-[var(--text-secondary)]">

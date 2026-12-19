@@ -40,7 +40,7 @@ export function BagPage() {
     <AppShell>
       <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
         <div className="border-b border-[var(--border-subtle)] pb-4">
-          <h1 className="font-display text-4xl leading-tight sm:text-5xl">
+          <h1 className="font-display text-5xl leading-none tracking-tight sm:text-6xl lg:text-7xl">
             Your Bag{" "}
             {pricing.itemCount > 0 && (
               <span className="font-sans text-lg font-normal text-[var(--text-secondary)]">

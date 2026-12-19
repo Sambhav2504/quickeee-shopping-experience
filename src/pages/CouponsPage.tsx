@@ -80,7 +80,7 @@ export function CouponsPage() {
         </Link>
 
         <div className="mt-2 border-b border-[var(--border-subtle)] pb-4">
-          <h1 className="font-display text-4xl leading-tight sm:text-5xl">
+          <h1 className="font-display text-5xl leading-none tracking-tight sm:text-6xl lg:text-7xl">
             Coupons
           </h1>
           <p className="mt-1 text-sm text-[var(--text-secondary)]">

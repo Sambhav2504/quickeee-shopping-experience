@@ -25,3 +25,10 @@
 - **Bold editorial Listing hero:** Upgraded `/` with a larger `Instrument Serif` display headline (`Curated drops, delivered fast.`), light-canvas asymmetry, and a two-photo editorial collage on desktop.
 - **Small, explainable UX extras:** Added Bag Undo toast + `You're saving ₹X` highlight, Coupon Copy + expandable terms, Listing name/brand search, persisted Wishlist (`quickeee:v1:wishlist`) with `Saved` filter & `Move to wishlist` in Bag, remembered payment method *type only* (`quickeee:v1:lastPaymentMethod`), and an informational mock delivery slot picker.
 
+## Stage 4 — Product-Only Crops, Category Heroes & Polish (2026-12-19)
+
+- **Product-only default card framing:** Re-cropped 6 primary WebPs (`tee-stone-boxy`, `tee-heather-back`, `cap-chalk-dad`, `cap-matte-black`, `out-cocoa-hoodie`, `out-noir-leather`) from their verified high-res originals so cards open cleanly on the product itself before revealing the full on-model frame on hover/tap.
+- **Balanced editorial hero & category config:** Replaced the second hero collage photo with `btm-charcoal-wide-lifestyle.webp` for cleaner neutral harmony, added per-category hero configs driven by the single reusable `ListingPage`, and wired the `Shop by vibe` filter row (`street`, `minimal`, `party`, `everyday`).
+- **Try Before You Buy & Complete the Fit:** Added non-billing `trySize` demo metadata toggle in Bag (verified unchanged totals via Vitest) and `Complete the Fit` upsell cards shown only when subtotal ≤ ₹999 (recommending items ≥ remaining amount).
+- **Consistent formatting, motion & display scale:** Unified coupon savings copy onto `formatINR`, added restrained `prefers-reduced-motion`-safe CSS transitions, and scaled headings across Bag, Coupons, Checkout, and Success to match the Listing hero.
+
