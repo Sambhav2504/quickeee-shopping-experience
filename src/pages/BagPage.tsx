@@ -19,6 +19,7 @@ export function BagPage() {
   const changeVariant = useShoppingStore((s) => s.changeVariant);
   const removeLine = useShoppingStore((s) => s.removeLine);
   const restoreLine = useShoppingStore((s) => s.restoreLine);
+  const setTrySize = useShoppingStore((s) => s.setTrySize);
   const wishlist = useShoppingStore((s) => s.wishlist);
   const toggleWishlist = useShoppingStore((s) => s.toggleWishlist);
   const removeCoupon = useShoppingStore((s) => s.removeCoupon);
@@ -101,6 +102,7 @@ export function BagPage() {
                       product={product}
                       onUpdateQty={updateQty}
                       onChangeVariant={changeVariant}
+                      onSetTrySize={setTrySize}
                       onRemove={(id) => {
                         const removed = cart.find((l) => l.id === id);
                         removeLine(id);

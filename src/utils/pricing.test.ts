@@ -265,4 +265,23 @@ describe("pricing engine", () => {
     const merged = restoreCartLine(existing, removed);
     expect(merged).toEqual([{ ...removed, qty: 10 }]);
   });
+
+  it("keeps pricing, quantity, coupon eligibility, and delivery unchanged with trySize set", () => {
+    const product = PRODUCTS.find((p) => p.id === "tee-stone-boxy")!; // ₹999
+    const fit15 = COUPONS.find((c) => c.code === "FIT15")!;
+    const baseLine: CartLine = {
+      id: makeCartLineId(product.id, "M"),
+      productId: product.id,
+      size: "M",
+      qty: 1,
+    };
+    const withTrySize: CartLine = {
+      ...baseLine,
+      trySize: "L",
+    };
+
+    const basePricing = computePricing([baseLine], PRODUCTS, fit15, NOW);
+    const tryPricing = computePricing([withTrySize], PRODUCTS, fit15, NOW);
+    expect(tryPricing).toEqual(basePricing);
+  });
 });

@@ -15,6 +15,7 @@ type BagLineItemProps = {
   onChangeVariant: (lineId: string, size: string) => void;
   onRemove: (lineId: string) => void;
   onMoveToWishlist?: (lineId: string, productId: string) => void;
+  onSetTrySize?: (lineId: string, trySize?: string) => void;
 };
 
 export function BagLineItem({
@@ -24,9 +25,12 @@ export function BagLineItem({
   onChangeVariant,
   onRemove,
   onMoveToWishlist,
+  onSetTrySize,
 }: BagLineItemProps) {
   const discount = getDiscountPercent(product.price, product.mrp);
   const canChangeSize = product.sizes.length > 1;
+  const altSizes = product.sizes.filter((s) => s !== line.size);
+  const showTryAndBuy = Boolean(product.tryAndBuy && altSizes.length > 0 && onSetTrySize);
 
   return (
     <article className="flex gap-3 border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 sm:gap-4 sm:p-4">
@@ -141,6 +145,43 @@ export function BagLineItem({
             </button>
           </div>
         </div>
+
+        {showTryAndBuy && (
+          <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[var(--border-subtle)] pt-2.5 text-xs">
+            <label className="inline-flex cursor-pointer items-center gap-1.5 font-medium text-[var(--text-primary)]">
+              <input
+                type="checkbox"
+                checked={Boolean(line.trySize)}
+                onChange={(e) => {
+                  if (e.target.checked) {
+                    onSetTrySize?.(line.id, altSizes[0]);
+                  } else {
+                    onSetTrySize?.(line.id, undefined);
+                  }
+                }}
+                className="h-3.5 w-3.5 accent-[#191919]"
+              />
+              <span>Try Before You Buy</span>
+            </label>
+            {line.trySize && (
+              <select
+                aria-label={`Extra try size for ${product.name}`}
+                value={line.trySize}
+                onChange={(e) => onSetTrySize?.(line.id, e.target.value)}
+                className="min-h-8 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 text-xs font-medium text-[var(--text-primary)]"
+              >
+                {altSizes.map((s) => (
+                  <option key={s} value={s}>
+                    Also try {s}
+                  </option>
+                ))}
+              </select>
+            )}
+            <span className="text-[11px] text-[var(--text-secondary)]">
+              (mock demo concept — no extra charge)
+            </span>
+          </div>
+        )}
       </div>
     </article>
   );
