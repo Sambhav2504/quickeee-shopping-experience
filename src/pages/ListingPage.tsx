@@ -7,6 +7,7 @@ import { ProductCard } from "../components/products/ProductCard";
 import { ProductSkeleton } from "../components/products/ProductSkeleton";
 import { VariantSheet } from "../components/products/VariantSheet";
 import { IntroOverlay } from "../components/discovery/IntroOverlay";
+import { ShopTheLook } from "../components/discovery/ShopTheLook";
 import {
   CATEGORIES,
   VALID_CATEGORY_SLUGS,
@@ -411,6 +412,10 @@ export function ListingPage() {
             </div>
           )}
         </section>
+
+        {activeSlug === "all" && (
+          <ShopTheLook products={PRODUCTS} onSelectProduct={handleCardAdd} />
+        )}
       </div>
 
       <VariantSheet

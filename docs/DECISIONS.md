@@ -32,3 +32,9 @@
 - **Try Before You Buy & Complete the Fit:** Added non-billing `trySize` demo metadata toggle in Bag (verified unchanged totals via Vitest) and `Complete the Fit` upsell cards shown only when subtotal ≤ ₹999 (recommending items ≥ remaining amount).
 - **Consistent formatting, motion & display scale:** Unified coupon savings copy onto `formatINR`, added restrained `prefers-reduced-motion`-safe CSS transitions, and scaled headings across Bag, Coupons, Checkout, and Success to match the Listing hero.
 
+## Stage 5 — Form Accessibility, Intro Overlay & Shop the Look (2026-12-19)
+
+- **Form accessibility pass:** Added explicit `id`, `name`, `autoComplete` (`address-line1`, `cc-name`, `cc-number`, `cc-exp`, `cc-csc`, `tel`, `postal-code`), and `aria-describedby` error links across all inputs/radios/selects in Listing, Bag, Coupons, AddressModal, and Checkout (never persisting sensitive card/UPI inputs).
+- **Once-per-session intro overlay (static poster):** `ffmpeg` is not installed locally, so used our verified static editorial poster (`out-cocoa-hoodie-lifestyle.webp`) with `sessionStorage` (`quickeee:v1:introSeen`), immediate Skip/Escape, `prefers-reduced-motion` skip, and mounting strictly on `/` (never on direct visits to `/bag`, `/coupons`, `/checkout`, or `/success`).
+- **Honest Shop the Look hotspots:** Placed only 2 keyboard-focusable hotspots on `cap-chalk-dad-lifestyle.webp` matching real catalogue SKUs visibly worn in that shoot (`Contrast Two-Tone Trucker Cap` and `Relaxed Ivory Crew Tee`); omitted the denim jeans intentionally rather than faking a third tag.
+
