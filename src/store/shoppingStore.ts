@@ -1,5 +1,4 @@
 import { create } from "zustand";
-import { DEFAULT_ADDRESSES } from "../data/addresses";
 import { COUPONS } from "../data/coupons";
 import { PRODUCTS } from "../data/products";
 import type {
@@ -16,6 +15,13 @@ import {
   mergeVariantChange,
   normalizeCouponCode,
 } from "../utils/pricing";
+import {
+  parseStoredJSON,
+  sanitizeAddresses,
+  sanitizeCart,
+  sanitizeCouponCode,
+  sanitizeOrderSnapshot,
+} from "../utils/storage";
 
 export const STORAGE_KEYS = {
   cart: "quickeee:v1:cart",
@@ -27,9 +33,7 @@ export const STORAGE_KEYS = {
 function safeReadJSON<T>(key: string): T | null {
   if (typeof window === "undefined") return null;
   try {
-    const raw = window.localStorage.getItem(key);
-    if (!raw) return null;
-    return JSON.parse(raw) as T;
+    return parseStoredJSON<T>(window.localStorage.getItem(key));
   } catch {
     return null;
   }
@@ -48,117 +52,19 @@ function safeWriteJSON(key: string, value: unknown): void {
   }
 }
 
-function sanitizeCart(raw: unknown): CartLine[] {
-  if (!Array.isArray(raw)) return [];
-  const productMap = new Map(PRODUCTS.map((p) => [p.id, p]));
-  const merged = new Map<string, CartLine>();
-
-  for (const item of raw) {
-    if (!item || typeof item !== "object") continue;
-    const candidate = item as Record<string, unknown>;
-    const productId = typeof candidate.productId === "string" ? candidate.productId : null;
-    const size = typeof candidate.size === "string" ? candidate.size : null;
-    const qty = typeof candidate.qty === "number" ? candidate.qty : NaN;
-    if (!productId || !size || !Number.isFinite(qty)) continue;
-
-    const product = productMap.get(productId);
-    if (!product || !product.sizes.includes(size)) continue;
-
-    const id = makeCartLineId(productId, size);
-    const existing = merged.get(id);
-    const trySize =
-      typeof candidate.trySize === "string" && product.sizes.includes(candidate.trySize)
-        ? candidate.trySize
-        : undefined;
-
-    if (existing) {
-      existing.qty = clampQty(existing.qty + qty);
-    } else {
-      merged.set(id, {
-        id,
-        productId,
-        size,
-        qty: clampQty(qty),
-        ...(trySize ? { trySize } : {}),
-      });
-    }
-  }
-
-  return Array.from(merged.values());
-}
-
 function findCouponByCode(code: string | null): Coupon | null {
   if (!code) return null;
   const normalized = normalizeCouponCode(code);
   return COUPONS.find((c) => c.code === normalized) ?? null;
 }
 
-function sanitizeAddresses(raw: unknown): {
-  addresses: Address[];
-  selectedAddressId: string | null;
-} {
-  if (!raw || typeof raw !== "object") {
-    return {
-      addresses: DEFAULT_ADDRESSES,
-      selectedAddressId: DEFAULT_ADDRESSES[0]?.id ?? null,
-    };
-  }
-  const obj = raw as Record<string, unknown>;
-  const rawList = Array.isArray(obj.addresses) ? obj.addresses : [];
-  const addresses: Address[] = rawList.filter((item): item is Address => {
-    if (!item || typeof item !== "object") return false;
-    const a = item as Record<string, unknown>;
-    return (
-      typeof a.id === "string" &&
-      typeof a.name === "string" &&
-      typeof a.phone === "string" &&
-      typeof a.pincode === "string" &&
-      typeof a.addressLine === "string" &&
-      typeof a.city === "string" &&
-      typeof a.state === "string"
-    );
-  });
-
-  if (addresses.length === 0) {
-    return {
-      addresses: DEFAULT_ADDRESSES,
-      selectedAddressId: DEFAULT_ADDRESSES[0]?.id ?? null,
-    };
-  }
-
-  const selectedId =
-    typeof obj.selectedAddressId === "string" &&
-    addresses.some((a) => a.id === obj.selectedAddressId)
-      ? obj.selectedAddressId
-      : addresses[0].id;
-
-  return { addresses, selectedAddressId: selectedId };
-}
-
-function sanitizeOrderSnapshot(raw: unknown): OrderSnapshot | null {
-  if (!raw || typeof raw !== "object") return null;
-  const o = raw as Record<string, unknown>;
-  if (
-    typeof o.orderId !== "string" ||
-    typeof o.placedAt !== "string" ||
-    !Array.isArray(o.lines) ||
-    !o.breakdown ||
-    typeof o.breakdown !== "object" ||
-    typeof o.paymentLabel !== "string" ||
-    !o.address ||
-    typeof o.address !== "object"
-  ) {
-    return null;
-  }
-  return o as unknown as OrderSnapshot;
-}
-
 function revalidateCouponForCart(
   cart: CartLine[],
   currentCode: string | null
 ): { couponCode: string | null; removalNotice: string | null } {
-  if (!currentCode) return { couponCode: null, removalNotice: null };
-  const coupon = findCouponByCode(currentCode);
+  const sanitized = sanitizeCouponCode(currentCode);
+  if (!sanitized) return { couponCode: null, removalNotice: null };
+  const coupon = findCouponByCode(sanitized);
   if (!coupon) return { couponCode: null, removalNotice: null };
 
   const { subtotal } = computePricing(cart, PRODUCTS, null);

@@ -1,0 +1,82 @@
+import { describe, expect, it } from "vitest";
+import { PRODUCTS } from "../data/products";
+import {
+  parseStoredJSON,
+  sanitizeCart,
+  sanitizeCouponCode,
+  sanitizeOrderSnapshot,
+} from "./storage";
+
+describe("storage sanitizers", () => {
+  it("returns null on malformed or empty JSON", () => {
+    expect(parseStoredJSON("{not-valid-json")).toBeNull();
+    expect(parseStoredJSON("")).toBeNull();
+    expect(parseStoredJSON(null)).toBeNull();
+    expect(parseStoredJSON('{"ok":true}')).toEqual({ ok: true });
+  });
+
+  it("drops unknown productId and invalid size entries while preserving valid ones", () => {
+    const raw = [
+      { id: "bad-prod__M", productId: "does-not-exist", size: "M", qty: 1 },
+      { id: "tee-boxy-heavy__XXXL", productId: "tee-boxy-heavy", size: "XXXL", qty: 2 },
+      { id: "tee-boxy-heavy__M", productId: "tee-boxy-heavy", size: "M", qty: 2 },
+      null,
+      "junk",
+    ];
+    const clean = sanitizeCart(raw, PRODUCTS);
+    expect(clean).toEqual([
+      { id: "tee-boxy-heavy__M", productId: "tee-boxy-heavy", size: "M", qty: 2 },
+    ]);
+  });
+
+  it("clamps quantities to 1..10 and merges duplicate productId+size entries", () => {
+    const raw = [
+      { productId: "cap-washed-twill", size: "One size", qty: 0 },
+      { productId: "tee-boxy-heavy", size: "L", qty: 8 },
+      { productId: "tee-boxy-heavy", size: "L", qty: 7 },
+    ];
+    const clean = sanitizeCart(raw, PRODUCTS);
+    expect(clean).toEqual([
+      { id: "cap-washed-twill__One size", productId: "cap-washed-twill", size: "One size", qty: 1 },
+      { id: "tee-boxy-heavy__L", productId: "tee-boxy-heavy", size: "L", qty: 10 },
+    ]);
+  });
+
+  it("normalizes known coupon codes and drops unknown or non-string values", () => {
+    expect(sanitizeCouponCode("  fit15 ")).toBe("FIT15");
+    expect(sanitizeCouponCode("NOPE999")).toBeNull();
+    expect(sanitizeCouponCode(123)).toBeNull();
+    expect(sanitizeCouponCode(null)).toBeNull();
+  });
+
+  it("accepts a valid order snapshot and rejects malformed snapshots", () => {
+    const valid = {
+      orderId: "QKE123ABC",
+      placedAt: "2026-12-19T14:00:00.000Z",
+      lines: [
+        {
+          name: "Boxy Heavyweight Tee",
+          brand: "Kora Studio",
+          size: "M",
+          qty: 1,
+          price: 699,
+          image: "/images/products/tee-boxy-heavy.webp",
+        },
+      ],
+      breakdown: {
+        totalMrp: 1199,
+        productDiscount: 500,
+        couponDiscount: 0,
+        deliveryFee: 49,
+        payable: 748,
+      },
+      paymentLabel: "UPI",
+      address: { name: "Aarav Mehta", city: "Mumbai", pincode: "400050" },
+    };
+
+    expect(sanitizeOrderSnapshot(valid)).toEqual(valid);
+    expect(sanitizeOrderSnapshot({ ...valid, lines: [] })).toBeNull();
+    expect(sanitizeOrderSnapshot({ ...valid, breakdown: { payable: "bad" } })).toBeNull();
+    expect(sanitizeOrderSnapshot("corrupted")).toBeNull();
+  });
+});
