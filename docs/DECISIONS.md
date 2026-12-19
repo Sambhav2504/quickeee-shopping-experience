@@ -6,3 +6,11 @@
 - **Pure pricing engine with locked business rules:** Implemented `src/utils/pricing.ts` with integer rupees, `Intl.NumberFormat("en-IN")`, strictly `subtotal > 999` free delivery (`₹999` pays `₹49`, remaining = `1000 - subtotal`), delivery decided before coupon discount, percentage coupons floored (`Math.floor`) and capped, COD strictly `< ₹5,000` on final payable, and variant-merge quantity clamping at 10.
 - **Safe LocalStorage persistence:** Versioned keys (`quickeee:v1:cart`, `coupon`, `address`, `lastOrder`) hydrate defensively—dropping unknown product IDs, invalid sizes, or malformed JSON—and never store computed totals or sensitive payment fields (card numbers, CVV, UPI IDs).
 - **Asset-first sequencing:** Stage 2 uses placeholder `/images/products/*.webp` paths in the seed catalog strictly to test pricing/state invariants. Real Unsplash/Pexels photography will be sourced, downloaded as WebP, verified, and mapped to product names in the Stage 3 asset pass.
+
+## Stage 3 — Verified Assets & Five Core Screens (2026-12-19)
+
+- **Visual contact-sheet asset verification:** Chrome remote debugging was unavailable, so Pexels photo IDs were gathered via web search, downloaded into temporary candidate sheets, and visually inspected with `read_file` to discard mismatched IDs before keeping 16 clean editorial fashion photos converted via `sharp` to 800×1000 WebP (`public/products/`, documented in `docs/ASSETS.md`).
+- **Single source of truth for totals:** All five screens (`Listing`, `Bag`, `Coupons`, `Checkout`, `Success`) call the pure utilities in `src/utils/pricing.ts` and `src/utils/validation.ts`; zero price math is duplicated inside React components.
+- **Pure storage sanitizers:** Extracted `src/utils/storage.ts` with 5 Vitest unit tests covering bad JSON, unknown `productId`/invalid `size`, qty clamping `1..10`, coupon normalization, and malformed order snapshots.
+- **Order snapshot & route guards:** `/checkout` redirects to `/bag` when the bag is empty; `/success` renders strictly from `lastOrder` and redirects to `/` if missing. `Continue shopping` clears cart, coupon, and `lastOrder` only after a successful mock payment.
+
