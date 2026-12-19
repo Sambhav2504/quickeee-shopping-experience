@@ -119,10 +119,12 @@ export function ListingPage() {
               {/* Full-bleed image pinned to right & fading smoothly into #F7F6F2 */}
               <div className="pointer-events-none absolute inset-y-0 right-0 w-full sm:w-[65%] lg:w-[58%]">
                 <img
-                  src={categoryConfig.heroImage}
-                  alt={categoryConfig.heroAlt}
+                  src={categoryConfig.bannerImage ?? categoryConfig.heroImage}
+                  alt={categoryConfig.bannerAlt ?? categoryConfig.heroAlt}
                   className={`h-full w-full object-cover ${
-                    categoryConfig.heroPosition ?? "object-center"
+                    categoryConfig.bannerPosition ??
+                    categoryConfig.heroPosition ??
+                    "object-center"
                   }`}
                 />
                 {/* Soft left edge fade so image melts seamlessly into canvas (no hard edge!) */}
@@ -381,7 +383,6 @@ export function ListingPage() {
                   key={product.id}
                   product={product}
                   onAddClick={handleCardAdd}
-                  onQuickAddSize={handleAddConfirm}
                   isSaved={wishlist.includes(product.id)}
                   onToggleSave={(id) => {
                     const nowSaved = toggleWishlist(id);

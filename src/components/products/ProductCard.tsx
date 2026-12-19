@@ -8,7 +8,6 @@ import { ProductImage } from "./ProductImage";
 type ProductCardProps = {
   product: Product;
   onAddClick: (product: Product) => void;
-  onQuickAddSize?: (product: Product, size: string) => void;
   isSaved?: boolean;
   onToggleSave?: (productId: string) => void;
   eager?: boolean;
@@ -17,7 +16,6 @@ type ProductCardProps = {
 export function ProductCard({
   product,
   onAddClick,
-  onQuickAddSize,
   isSaved = false,
   onToggleSave,
   eager = false,
@@ -149,47 +147,11 @@ export function ProductCard({
                 ? `Show product close-up for ${product.name}`
                 : `Show on-model view for ${product.name}`
             }
-            className={`absolute right-2.5 z-10 inline-flex h-7 items-center gap-1 rounded-full bg-[var(--bg-surface)]/92 px-2.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--text-primary)] shadow-xs backdrop-blur-xs transition-all duration-300 hover:bg-[var(--bg-surface)] motion-reduce:transition-none ${
-              hovered && onQuickAddSize ? "bottom-12" : "bottom-2.5"
-            }`}
+            className="absolute bottom-2.5 right-2.5 z-10 inline-flex h-7 items-center gap-1 rounded-full bg-[var(--bg-surface)]/92 px-2.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--text-primary)] shadow-xs backdrop-blur-xs transition-colors hover:bg-[var(--bg-surface)]"
           >
             <Eye className="h-3 w-3" aria-hidden="true" />
             <span>{showingLifestyle ? "Product" : "On model"}</span>
           </button>
-        )}
-
-        {/* Desktop hover quick-size / quick-add micro-bar (Glossier-inspired) */}
-        {onQuickAddSize && (
-          <div className="absolute inset-x-0 bottom-0 z-10 hidden translate-y-full border-t border-[var(--text-primary)]/15 bg-[var(--bg-surface)]/95 p-2 backdrop-blur-sm transition-transform duration-300 ease-out group-hover:translate-y-0 motion-reduce:transition-none md:block">
-            {isOneSize ? (
-              <button
-                type="button"
-                onClick={() => onQuickAddSize(product, product.sizes[0])}
-                className="flex h-8 w-full items-center justify-center bg-[var(--text-primary)] text-[11px] font-semibold uppercase tracking-[0.1em] text-white transition-colors hover:bg-black"
-              >
-                Quick add — One size
-              </button>
-            ) : (
-              <div className="flex items-center justify-between gap-1">
-                <span className="shrink-0 pl-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--text-secondary)]">
-                  Quick add
-                </span>
-                <div className="flex gap-1">
-                  {product.sizes.map((size) => (
-                    <button
-                      key={size}
-                      type="button"
-                      onClick={() => onQuickAddSize(product, size)}
-                      aria-label={`Quick add ${product.name} size ${size}`}
-                      className="min-h-8 min-w-8 border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-1.5 text-[11px] font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-white"
-                    >
-                      {size.replace("UK ", "")}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
         )}
       </div>
 

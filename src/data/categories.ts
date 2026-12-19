@@ -9,6 +9,9 @@ export type CategoryConfig = {
   heroImage: string;
   heroAlt: string;
   heroPosition?: string;
+  bannerImage?: string;
+  bannerAlt?: string;
+  bannerPosition?: string;
   secondaryHeroImage?: string;
   secondaryHeroAlt?: string;
 };
@@ -38,6 +41,9 @@ export const CATEGORIES: CategoryConfig[] = [
     heroImage: "/products/tee-noir-oversized-lifestyle.webp",
     heroAlt: "Model wearing heavyweight black oversized crew-neck t-shirt",
     heroPosition: "object-[center_18%]",
+    bannerImage: "/products/tee-chalk-relaxed-primary.webp",
+    bannerAlt: "Crisp relaxed white cotton crew-neck tee close-up",
+    bannerPosition: "object-[center_45%]",
   },
   {
     slug: "sneakers",
@@ -49,6 +55,9 @@ export const CATEGORIES: CategoryConfig[] = [
     heroImage: "/products/snk-cloud-leather-lifestyle.webp",
     heroAlt: "Model wearing sculpted white chunky leather sneakers on concrete bench",
     heroPosition: "object-[center_45%]",
+    bannerImage: "/products/snk-cloud-leather-primary.webp",
+    bannerAlt: "Sculpted white chunky leather sneakers close-up",
+    bannerPosition: "object-[center_55%]",
   },
   {
     slug: "caps",
@@ -60,6 +69,9 @@ export const CATEGORIES: CategoryConfig[] = [
     heroImage: "/products/cap-matte-black-lifestyle.webp",
     heroAlt: "Model wearing blank white and black mesh trucker cap",
     heroPosition: "object-[center_12%]",
+    bannerImage: "/products/cap-matte-black-primary.webp",
+    bannerAlt: "Blank white and black mesh trucker cap close-up",
+    bannerPosition: "object-[center_42%]",
   },
   {
     slug: "bottoms",
@@ -71,6 +83,9 @@ export const CATEGORIES: CategoryConfig[] = [
     heroImage: "/products/btm-stone-cargo-lifestyle.webp",
     heroAlt: "Waist-down studio view of olive utility cargo pants",
     heroPosition: "object-center",
+    bannerImage: "/products/btm-stone-cargo-primary.webp",
+    bannerAlt: "Olive utility cargo pants showing flap pockets and drape",
+    bannerPosition: "object-[center_38%]",
   },
   {
     slug: "outerwear",
@@ -82,6 +97,9 @@ export const CATEGORIES: CategoryConfig[] = [
     heroImage: "/products/out-noir-leather-lifestyle.webp",
     heroAlt: "Model wearing relaxed matte black leather jacket on studio stool",
     heroPosition: "object-[center_18%]",
+    bannerImage: "/products/out-noir-leather-lifestyle.webp",
+    bannerAlt: "Model wearing relaxed matte black leather jacket",
+    bannerPosition: "object-[center_34%]",
   },
 ];
 

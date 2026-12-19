@@ -1,16 +1,11 @@
 import { useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowRight, ShoppingBag } from "lucide-react";
-import { useShoppingStore } from "../store/shoppingStore";
-import { computePricing } from "../utils/pricing";
-import { PRODUCTS } from "../data/products";
+import { ArrowRight } from "lucide-react";
 
 const PORTAL_DURATION_MS = 640;
 
 export function HomePage() {
   const navigate = useNavigate();
-  const cart = useShoppingStore((s) => s.cart);
-  const { itemCount } = computePricing(cart, PRODUCTS, null);
 
   const [entering, setEntering] = useState(false);
   const enteringRef = useRef(false);
@@ -95,18 +90,6 @@ export function HomePage() {
           className="font-display text-3xl leading-none tracking-tight text-white no-underline sm:text-4xl"
         >
           Quickeee
-        </Link>
-
-        <Link
-          to="/bag"
-          aria-label={`Bag with ${itemCount} item${itemCount === 1 ? "" : "s"}`}
-          className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/40 bg-black/25 px-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-[#191919]"
-        >
-          <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
-          <span className="hidden sm:inline">Bag</span>
-          <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--accent-lime)] px-1.5 text-[11px] font-bold tabular-nums text-[#191919]">
-            {itemCount}
-          </span>
         </Link>
       </header>
 
