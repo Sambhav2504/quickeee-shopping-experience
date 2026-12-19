@@ -9,6 +9,8 @@ docs/*.pdf
 .agents/
 
 # Local env & logs
+.env
+.env.*
 *.local
 *.log
 *.tsbuildinfo

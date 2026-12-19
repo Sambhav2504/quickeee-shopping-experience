@@ -27,5 +27,7 @@ No Quickeee website images, CDN assets, logos, or commercial ecommerce photos we
 
 ## Processing Notes
 - Resized with `sharp` to `800×1000` (4:5 aspect ratio, `fit: "cover"`, `position: "center"`).
-- Encoded as WebP at `quality: 84` (18 KB – 145 KB per file).
+- Applied one consistent subtle warm-editorial colour grade via `sharp` ([scripts/grade-assets.mjs](../scripts/grade-assets.mjs)): `modulate({ saturation: 0.93, brightness: 1.01 })`, `linear(1.02, -2)`, and warm `recomb` matrix so the whole catalogue feels like one shoot.
+- Encoded as WebP at `quality: 80` (11 KB – 127 KB per file).
+- Crop strategy: single verified product image per card (no misleading cross-item hover pairs).
 - Every `<img>` in the app also includes an explicit `aspect-[4/5]` box, `alt` text, lazy loading below the fold, and an `onError` fallback card.
