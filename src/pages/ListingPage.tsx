@@ -144,8 +144,8 @@ export function ListingPage() {
               </div>
               <div className="mt-6 aspect-[4/5] overflow-hidden border border-[var(--border-subtle)] bg-[#ECEAE3]">
                 <img
-                  src="/products/snk-espresso-suede-primary.webp"
-                  alt="Warm espresso brown suede low-top sneakers close-up"
+                  src="/products/btm-charcoal-wide-lifestyle.webp"
+                  alt="Model wearing wide-leg stone-ivory tailored trousers and olive shirt in warm studio"
                   className="h-full w-full object-cover object-center"
                 />
               </div>
