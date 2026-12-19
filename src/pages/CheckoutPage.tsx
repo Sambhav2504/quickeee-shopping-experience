@@ -19,7 +19,7 @@ import { AddressModal } from "../components/checkout/AddressModal";
 import { BANKS } from "../data/banks";
 import { COUPONS } from "../data/coupons";
 import { PRODUCTS } from "../data/products";
-import { useShoppingStore } from "../store/shoppingStore";
+import { STORAGE_KEYS, useShoppingStore } from "../store/shoppingStore";
 import type { Address, OrderSnapshot, PaymentMethodType } from "../types/shopping";
 import {
   formatCardNumber,
@@ -36,6 +36,24 @@ import {
 } from "../utils/validation";
 
 const UPI_APPS = ["Google Pay", "PhonePe", "Paytm"] as const;
+const DELIVERY_SLOTS = [
+  { id: "express-60", label: "Express (60 min)", detail: "Mock quick drop" },
+  { id: "evening", label: "Today, 7–9 PM", detail: "Mock slot" },
+  { id: "tomorrow-am", label: "Tomorrow, 10 AM–12 PM", detail: "Mock slot" },
+] as const;
+
+function readLastPaymentMethod(): PaymentMethodType {
+  if (typeof window === "undefined") return "upi";
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEYS.lastPaymentMethod);
+    if (raw === "upi" || raw === "card" || raw === "netbanking" || raw === "cod") {
+      return raw;
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return "upi";
+}
 
 export function CheckoutPage() {
   const navigate = useNavigate();
@@ -55,7 +73,12 @@ export function CheckoutPage() {
   const [addressModalOpen, setAddressModalOpen] = useState(false);
   const [editingAddress, setEditingAddress] = useState<Address | null>(null);
 
-  const [method, setMethod] = useState<PaymentMethodType | null>("upi");
+  const [method, setMethod] = useState<PaymentMethodType | null>(() => {
+    const saved = readLastPaymentMethod();
+    if (saved === "cod" && !pricing.codEligible) return "upi";
+    return saved;
+  });
+  const [deliverySlot, setDeliverySlot] = useState<string>(DELIVERY_SLOTS[0].id);
   const [upiApp, setUpiApp] = useState<string>("Google Pay");
   const [upiId, setUpiId] = useState("");
   const [upiTouched, setUpiTouched] = useState(false);
@@ -166,6 +189,15 @@ export function CheckoutPage() {
         address: selectedAddress,
       });
 
+      // Remember only the payment method type (never any card number, CVV, or UPI ID).
+      if (method) {
+        try {
+          window.localStorage.setItem(STORAGE_KEYS.lastPaymentMethod, method);
+        } catch {
+          // ignore storage errors
+        }
+      }
+
       setLastOrder(snapshot);
       navigate("/success");
     }, 1800);
@@ -268,6 +300,42 @@ export function CheckoutPage() {
                 })}
               </div>
             </section>
+
+            {/* Mock Delivery Slot Picker */}
+            <fieldset className="border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5">
+              <legend className="px-1 text-base font-semibold">
+                Delivery slot (mock)
+              </legend>
+              <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
+                {DELIVERY_SLOTS.map((slot) => {
+                  const active = deliverySlot === slot.id;
+                  return (
+                    <label
+                      key={slot.id}
+                      className={`flex min-h-14 cursor-pointer flex-col justify-center border p-3 text-xs transition-colors ${
+                        active
+                          ? "border-[var(--text-primary)] bg-[var(--accent-lime)] text-[var(--text-primary)]"
+                          : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-primary)] hover:border-[var(--text-primary)]"
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="delivery-slot"
+                        value={slot.id}
+                        checked={active}
+                        onChange={() => setDeliverySlot(slot.id)}
+                        className="sr-only"
+                      />
+                      <span className="font-semibold">{slot.label}</span>
+                      <span className="text-[11px] opacity-80">{slot.detail}</span>
+                    </label>
+                  );
+                })}
+              </div>
+              <p className="mt-2 text-xs text-[var(--text-secondary)]">
+                Informational demo slot only — no impact on delivery fee or total.
+              </p>
+            </fieldset>
 
             {/* Payment Error Banner */}
             {paymentError && (

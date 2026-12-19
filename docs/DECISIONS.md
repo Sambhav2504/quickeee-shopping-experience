@@ -19,3 +19,9 @@
 - **Switched microcopy to English:** Replaced all Hinglish supporting strings with concise, natural English by the candidate's decision, for clarity and a consistent tone across the whole shopping flow.
 - **No logic or visual changes:** Only user-facing copy and the matching pricing test assertion were updated; all dynamic amounts, pricing rules, validation, layout, and the exact footer (`Made with ❤ by Sambhav Kumath`) remain unchanged.
 
+## Editorial Upgrade & Nice-to-Haves (2026-12-19)
+
+- **Cohesive warm colour grade:** Applied one identical subtle warm-editorial `sharp` grade across all 16 verified Pexels WebPs (`public/products/`) and kept single images per card to avoid misleading cross-item hover pairs.
+- **Bold editorial Listing hero:** Upgraded `/` with a larger `Instrument Serif` display headline (`Curated drops, delivered fast.`), light-canvas asymmetry, and a two-photo editorial collage on desktop.
+- **Small, explainable UX extras:** Added Bag Undo toast + `You're saving ₹X` highlight, Coupon Copy + expandable terms, Listing name/brand search, persisted Wishlist (`quickeee:v1:wishlist`) with `Saved` filter & `Move to wishlist` in Bag, remembered payment method *type only* (`quickeee:v1:lastPaymentMethod`), and an informational mock delivery slot picker.
+
