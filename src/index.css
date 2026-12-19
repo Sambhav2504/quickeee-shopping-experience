@@ -75,6 +75,19 @@
   animation: popIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes slowZoom {
+  from {
+    transform: scale(1.0);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+
+.animate-slow-zoom {
+  animation: slowZoom 14s ease-out forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

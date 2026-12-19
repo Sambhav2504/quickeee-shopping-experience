@@ -42,69 +42,72 @@ export function IntroOverlay() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="intro-overlay-title"
-      className="fixed inset-0 z-50 flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]"
+      className="fixed inset-0 z-50 flex flex-col overflow-hidden bg-[#191919] text-[#F7F6F2]"
     >
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-        <span className="font-display text-3xl leading-none tracking-tight">
+      {/* Full-bleed edge-to-edge editorial poster (Cometeer-inspired atmosphere) */}
+      <img
+        src="/products/out-cocoa-hoodie-lifestyle.webp"
+        alt="Model wearing heavyweight cocoa oversized hoodie in minimalist studio"
+        className="animate-slow-zoom absolute inset-0 h-full w-full object-cover object-center opacity-75 motion-reduce:animate-none"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/35 to-black/70"
+      />
+
+      {/* Top minimal chrome */}
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-5 sm:px-6 lg:px-8">
+        <span className="font-display text-3xl leading-none tracking-tight text-white">
           Quickeee
         </span>
         <button
           type="button"
           onClick={dismiss}
-          className="inline-flex min-h-11 items-center border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)]"
+          className="inline-flex min-h-10 items-center rounded-full border border-white/50 bg-black/25 px-5 text-xs font-semibold uppercase tracking-[0.12em] text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-[#191919]"
         >
           Skip
         </button>
       </div>
 
-      <div className="mx-auto grid w-full max-w-7xl flex-1 grid-cols-1 items-center gap-8 px-4 py-4 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:gap-12 lg:px-8">
-        <div className="space-y-5">
-          <span className="inline-block bg-[var(--accent-lime)] px-3 py-1 text-xs font-semibold text-[var(--text-primary)]">
-            New season editorial drop
-          </span>
-          <h2
-            id="intro-overlay-title"
-            className="font-display text-5xl leading-[0.95] tracking-tight sm:text-7xl lg:text-[5.5rem]"
-          >
-            Your plans.
-            <br />
-            Your fit.
-            <br />
-            Your rules.
-          </h2>
-          <p className="max-w-md text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-            Curated streetwear staples in muted studio tones — delivered fast
-            with transparent pricing and easy size edits.
-          </p>
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            <button
-              type="button"
-              onClick={dismiss}
-              className="inline-flex min-h-12 items-center justify-center bg-[var(--accent-lime)] px-7 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--accent-lime-hover)]"
-            >
-              Explore collection
-            </button>
-            <button
-              type="button"
-              onClick={dismiss}
-              className="inline-flex min-h-12 items-center justify-center border border-[var(--text-primary)] px-6 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface)]"
-            >
-              Skip intro
-            </button>
-          </div>
-        </div>
+      {/* Centered cinematic editorial headline + dual pill CTAs */}
+      <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-4 text-center">
+        <span className="mb-4 inline-block text-[11px] font-semibold uppercase tracking-[0.22em] text-white/90">
+          New Season Editorial Drop
+        </span>
+        <h2
+          id="intro-overlay-title"
+          className="font-display text-5xl leading-[0.95] tracking-[-0.03em] text-white sm:text-7xl lg:text-[6rem]"
+        >
+          Your plans. Your fit.
+          <br />
+          <em className="italic font-normal">Your rules.</em>
+        </h2>
+        <p className="mt-5 max-w-md text-sm leading-relaxed text-white/85 sm:text-base">
+          Curated streetwear staples in muted studio tones — delivered fast with
+          transparent pricing and easy size edits.
+        </p>
 
-        <div className="mx-auto aspect-[4/5] w-full max-w-[300px] overflow-hidden border border-[var(--border-subtle)] bg-[#ECEAE3] sm:max-w-[380px] lg:max-w-[440px]">
-          <img
-            src="/products/out-cocoa-hoodie-lifestyle.webp"
-            alt="Model wearing heavyweight cocoa oversized hoodie in minimalist studio"
-            className="h-full w-full object-cover object-center"
-          />
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={dismiss}
+            className="inline-flex min-h-12 items-center justify-center rounded-full bg-[var(--accent-lime)] px-8 text-xs font-semibold uppercase tracking-[0.14em] text-[#191919] transition-colors hover:bg-[var(--accent-lime-hover)]"
+          >
+            Explore collection
+          </button>
+          <button
+            type="button"
+            onClick={dismiss}
+            className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/60 bg-black/20 px-7 text-xs font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-[#191919]"
+          >
+            Skip intro
+          </button>
         </div>
       </div>
 
-      <footer className="border-t border-[var(--border-subtle)] py-4 text-center">
-        <p className="text-xs tracking-wide text-[var(--text-secondary)]">
+      {/* Footer always visible inside overlay */}
+      <footer className="relative z-10 border-t border-white/15 py-4 text-center">
+        <p className="text-xs tracking-wide text-white/80">
           Made with ❤ by Sambhav Kumath
         </p>
       </footer>
