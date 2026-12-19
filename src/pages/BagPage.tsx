@@ -5,6 +5,7 @@ import { AppShell } from "../components/layout/AppShell";
 import { BagLineItem } from "../components/cart/BagLineItem";
 import { DeliveryProgress } from "../components/cart/DeliveryProgress";
 import { PriceBreakdown } from "../components/cart/PriceBreakdown";
+import { CompleteTheFit } from "../components/cart/CompleteTheFit";
 import { COUPONS } from "../data/coupons";
 import { PRODUCTS } from "../data/products";
 import { useShoppingStore } from "../store/shoppingStore";
@@ -19,6 +20,7 @@ export function BagPage() {
   const changeVariant = useShoppingStore((s) => s.changeVariant);
   const removeLine = useShoppingStore((s) => s.removeLine);
   const restoreLine = useShoppingStore((s) => s.restoreLine);
+  const addToBag = useShoppingStore((s) => s.addToBag);
   const setTrySize = useShoppingStore((s) => s.setTrySize);
   const wishlist = useShoppingStore((s) => s.wishlist);
   const toggleWishlist = useShoppingStore((s) => s.toggleWishlist);
@@ -32,6 +34,7 @@ export function BagPage() {
     : null;
   const pricing = computePricing(cart, PRODUCTS, appliedCoupon);
   const productMap = new Map(PRODUCTS.map((p) => [p.id, p]));
+  const cartProductIds = new Set(cart.map((l) => l.productId));
 
   return (
     <AppShell>
@@ -139,6 +142,23 @@ export function BagPage() {
                   );
                 })}
               </div>
+
+              {pricing.subtotal > 0 && !pricing.isFreeDelivery && (
+                <CompleteTheFit
+                  products={PRODUCTS}
+                  cartProductIds={cartProductIds}
+                  remaining={pricing.remainingForFreeDelivery}
+                  onQuickAdd={(product) => {
+                    const size = product.sizes[0];
+                    const res = addToBag(product.id, size, 1);
+                    if (res.ok) {
+                      toast.success("Added to bag.", {
+                        description: `${product.name} (${size})`,
+                      });
+                    }
+                  }}
+                />
+              )}
             </div>
 
             <aside className="space-y-4 lg:sticky lg:top-24">
