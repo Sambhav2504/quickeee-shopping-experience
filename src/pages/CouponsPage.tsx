@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowLeft, Check, Sparkles, Tag } from "lucide-react";
+import { ArrowLeft, Check, ChevronDown, Copy, Sparkles, Tag } from "lucide-react";
 import { toast } from "sonner";
 import { AppShell } from "../components/layout/AppShell";
 import { COUPONS } from "../data/coupons";
@@ -22,6 +22,25 @@ export function CouponsPage() {
 
   const [manualCode, setManualCode] = useState("");
   const [manualError, setManualError] = useState<string | null>(null);
+  const [copiedCode, setCopiedCode] = useState<string | null>(null);
+  const [expandedTerms, setExpandedTerms] = useState<Record<string, boolean>>({});
+
+  const handleCopy = async (code: string) => {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopiedCode(code);
+      toast.success(`Copied ${code}.`);
+      window.setTimeout(() => {
+        setCopiedCode((curr) => (curr === code ? null : curr));
+      }, 1800);
+    } catch {
+      toast(`Code: ${code}`);
+    }
+  };
+
+  const toggleTerms = (code: string) => {
+    setExpandedTerms((prev) => ({ ...prev, [code]: !prev[code] }));
+  };
 
   const { subtotal } = computePricing(cart, PRODUCTS, null);
   const evaluations = COUPONS.map((c) => evaluateCoupon(c, subtotal));
@@ -145,6 +164,24 @@ export function CouponsPage() {
                             <Tag className="h-3 w-3" aria-hidden="true" />
                             {item.coupon.code}
                           </span>
+                          <button
+                            type="button"
+                            onClick={() => handleCopy(item.coupon.code)}
+                            aria-label={`Copy coupon code ${item.coupon.code}`}
+                            className="inline-flex min-h-8 items-center gap-1 border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--text-primary)]"
+                          >
+                            {copiedCode === item.coupon.code ? (
+                              <>
+                                <Check className="h-3 w-3 text-[#067647]" aria-hidden="true" />
+                                Copied
+                              </>
+                            ) : (
+                              <>
+                                <Copy className="h-3 w-3" aria-hidden="true" />
+                                Copy
+                              </>
+                            )}
+                          </button>
                           {isBest && (
                             <span className="inline-flex items-center gap-1 bg-[var(--accent-lime)] px-2 py-0.5 text-xs font-semibold text-[var(--text-primary)]">
                               <Sparkles className="h-3 w-3" aria-hidden="true" />
@@ -168,6 +205,42 @@ export function CouponsPage() {
                           Min order {formatINR(item.coupon.minOrder)} • Valid till{" "}
                           {item.coupon.expiresAt}
                         </p>
+                        <button
+                          type="button"
+                          aria-expanded={Boolean(expandedTerms[item.coupon.code])}
+                          onClick={() => toggleTerms(item.coupon.code)}
+                          className="inline-flex min-h-8 items-center gap-1 text-xs font-medium text-[var(--text-secondary)] underline underline-offset-2 hover:text-[var(--text-primary)]"
+                        >
+                          Terms &amp; conditions
+                          <ChevronDown
+                            className={`h-3.5 w-3.5 transition-transform ${
+                              expandedTerms[item.coupon.code] ? "rotate-180" : ""
+                            }`}
+                            aria-hidden="true"
+                          />
+                        </button>
+                        {expandedTerms[item.coupon.code] && (
+                          <ul className="mt-1 list-disc space-y-1 bg-[var(--bg-canvas)] py-2 pl-6 pr-3 text-xs text-[var(--text-secondary)]">
+                            <li>
+                              Minimum merchandise subtotal:{" "}
+                              {formatINR(item.coupon.minOrder)} (after product
+                              discounts, before delivery fee).
+                            </li>
+                            <li>
+                              {item.coupon.type === "flat"
+                                ? `Flat ${formatINR(item.coupon.value)} off.`
+                                : `${item.coupon.value}% off, floored to the nearest rupee${
+                                    item.coupon.maxDiscount
+                                      ? ` and capped at ${formatINR(item.coupon.maxDiscount)}`
+                                      : ""
+                                  }.`}
+                            </li>
+                            <li>
+                              Only one coupon can be applied per order. Valid
+                              through {item.coupon.expiresAt}.
+                            </li>
+                          </ul>
+                        )}
                       </div>
 
                       {isApplied ? (
