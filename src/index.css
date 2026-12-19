@@ -88,6 +88,71 @@
   animation: slowZoom 14s ease-out forwards;
 }
 
+@keyframes portalImageForward {
+  0% {
+    transform: scale(1.0);
+    filter: brightness(1);
+  }
+  100% {
+    transform: scale(1.24);
+    filter: brightness(1.16);
+  }
+}
+
+@keyframes portalRingExpand {
+  0% {
+    transform: translate(-50%, -50%) scale(0.08);
+    opacity: 0.9;
+  }
+  65% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.8);
+    opacity: 0;
+  }
+}
+
+@keyframes portalFadeOut {
+  0% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes scrollCuePulse {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+
+.animate-portal-image {
+  animation: portalImageForward 880ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-portal-ring {
+  animation: portalRingExpand 860ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-portal-overlay {
+  animation: portalFadeOut 880ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-scroll-cue {
+  animation: scrollCuePulse 1.8s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

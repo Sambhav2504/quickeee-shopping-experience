@@ -24,3 +24,8 @@ All **32 product images** (16 products × 2 views: `primary` + `lifestyle`) were
 | `btm-stone-cargo` | `btm-stone-cargo-{primary,lifestyle}.webp` | https://www.pexels.com/photo/photo-of-a-person-in-oversize-pants-and-trainers-11716436/ | Quang Viet Nguyen | Pexels License | Tight waist-down crop highlighting olive-green utility cargo pockets and drape |
 | `out-cocoa-hoodie` | `out-cocoa-hoodie-{primary,lifestyle}.webp` | https://www.pexels.com/photo/studio-shot-of-model-wearing-hoodie-and-sneakers-16983058/ | Alina Rossoshanska | Pexels License | Torso crop focusing on heavyweight cocoa oversized hoodie |
 | `out-noir-leather` | `out-noir-leather-{primary,lifestyle}.webp` | https://www.pexels.com/photo/stylish-woman-in-leather-jacket-seated-on-stool-33847264/ | Sandi Yudha | Pexels License | Torso crop focusing on matte black relaxed leather jacket |
+
+## Editorial Intro Campaign Hero
+| Filename | Source Photo Page URL | Photographer | Licence | Notes |
+|---|---|---|---|---|
+| `public/hero/intro-campaign.webp` | https://www.pexels.com/photo/women-in-suits-4646886/ | KATRIN BOLOVTSOVA | Pexels License | Full-bleed landscape hero (`6720×4480` original → `1920×1200` WebP, quality `82`, cohesive warm editorial grade) |
