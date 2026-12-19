@@ -12,6 +12,7 @@ docs/*.pdf
 .env
 .env.*
 *.local
+demo-videos/
 *.log
 *.tsbuildinfo
 npm-debug.log*
