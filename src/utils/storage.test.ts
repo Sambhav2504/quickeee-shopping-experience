@@ -18,27 +18,27 @@ describe("storage sanitizers", () => {
   it("drops unknown productId and invalid size entries while preserving valid ones", () => {
     const raw = [
       { id: "bad-prod__M", productId: "does-not-exist", size: "M", qty: 1 },
-      { id: "tee-boxy-heavy__XXXL", productId: "tee-boxy-heavy", size: "XXXL", qty: 2 },
-      { id: "tee-boxy-heavy__M", productId: "tee-boxy-heavy", size: "M", qty: 2 },
+      { id: "tee-noir-hanger__XXXL", productId: "tee-noir-hanger", size: "XXXL", qty: 2 },
+      { id: "tee-noir-hanger__M", productId: "tee-noir-hanger", size: "M", qty: 2 },
       null,
       "junk",
     ];
     const clean = sanitizeCart(raw, PRODUCTS);
     expect(clean).toEqual([
-      { id: "tee-boxy-heavy__M", productId: "tee-boxy-heavy", size: "M", qty: 2 },
+      { id: "tee-noir-hanger__M", productId: "tee-noir-hanger", size: "M", qty: 2 },
     ]);
   });
 
   it("clamps quantities to 1..10 and merges duplicate productId+size entries", () => {
     const raw = [
-      { productId: "cap-washed-twill", size: "One size", qty: 0 },
-      { productId: "tee-boxy-heavy", size: "L", qty: 8 },
-      { productId: "tee-boxy-heavy", size: "L", qty: 7 },
+      { productId: "cap-noir-mono", size: "One size", qty: 0 },
+      { productId: "tee-noir-hanger", size: "L", qty: 8 },
+      { productId: "tee-noir-hanger", size: "L", qty: 7 },
     ];
     const clean = sanitizeCart(raw, PRODUCTS);
     expect(clean).toEqual([
-      { id: "cap-washed-twill__One size", productId: "cap-washed-twill", size: "One size", qty: 1 },
-      { id: "tee-boxy-heavy__L", productId: "tee-boxy-heavy", size: "L", qty: 10 },
+      { id: "cap-noir-mono__One size", productId: "cap-noir-mono", size: "One size", qty: 1 },
+      { id: "tee-noir-hanger__L", productId: "tee-noir-hanger", size: "L", qty: 10 },
     ]);
   });
 

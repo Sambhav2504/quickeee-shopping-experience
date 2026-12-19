@@ -61,9 +61,9 @@ describe("pricing engine", () => {
   });
 
   it("charges ₹49 delivery when subtotal is exactly ₹999 (Add ₹1 more)", () => {
-    const products = [PRODUCTS.find((p) => p.id === "tee-oversized-pocket")!];
+    const products = [PRODUCTS.find((p) => p.id === "tee-atelier-white")!];
     const lines: CartLine[] = [
-      { id: "tee-oversized-pocket__M", productId: "tee-oversized-pocket", size: "M", qty: 1 },
+      { id: "tee-atelier-white__M", productId: "tee-atelier-white", size: "M", qty: 1 },
     ];
     const result = computePricing(lines, products, null, NOW);
 
@@ -194,18 +194,18 @@ describe("pricing engine", () => {
 
   it("merges lines on variant edit and clamps merged quantity to 10", () => {
     const lines: CartLine[] = [
-      { id: makeCartLineId("tee-boxy-heavy", "M"), productId: "tee-boxy-heavy", size: "M", qty: 6 },
-      { id: makeCartLineId("tee-boxy-heavy", "L"), productId: "tee-boxy-heavy", size: "L", qty: 7 },
+      { id: makeCartLineId("tee-noir-hanger", "M"), productId: "tee-noir-hanger", size: "M", qty: 6 },
+      { id: makeCartLineId("tee-noir-hanger", "L"), productId: "tee-noir-hanger", size: "L", qty: 7 },
     ];
 
-    const merged = mergeVariantChange(lines, "tee-boxy-heavy__M", "L");
+    const merged = mergeVariantChange(lines, "tee-noir-hanger__M", "L");
     expect(merged).toHaveLength(1);
-    expect(merged[0].id).toBe("tee-boxy-heavy__L");
+    expect(merged[0].id).toBe("tee-noir-hanger__L");
     expect(merged[0].qty).toBe(10);
 
-    const renamed = mergeVariantChange(lines, "tee-boxy-heavy__M", "S");
+    const renamed = mergeVariantChange(lines, "tee-noir-hanger__M", "S");
     expect(renamed).toHaveLength(2);
-    expect(renamed.find((l) => l.id === "tee-boxy-heavy__S")?.qty).toBe(6);
+    expect(renamed.find((l) => l.id === "tee-noir-hanger__S")?.qty).toBe(6);
   });
 
   it("enforces COD eligibility strictly below ₹5,000 on final payable", () => {
@@ -221,10 +221,10 @@ describe("pricing engine", () => {
         .codEligible
     ).toBe(false);
 
-    const coat = PRODUCTS.find((p) => p.id === "out-quilted-coat")!;
+    const sprint = PRODUCTS.find((p) => p.id === "snk-sprint-profile")!;
     expect(
       computePricing(
-        [{ id: "out-quilted-coat__L", productId: coat.id, size: "L", qty: 1 }],
+        [{ id: "snk-sprint-profile__UK 8", productId: sprint.id, size: "UK 8", qty: 1 }],
         PRODUCTS,
         null,
         NOW
