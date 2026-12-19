@@ -1,0 +1,18 @@
+# Dependencies & build
+node_modules/
+dist/
+dist-ssr/
+
+# Private assignment brief & local agent skills
+Quickeee_Antigravity_Handoff_Pack/
+docs/*.pdf
+.agents/
+
+# Local env & logs
+*.local
+*.log
+*.tsbuildinfo
+npm-debug.log*
+.DS_Store
+Thumbs.db
+skills-lock.json
