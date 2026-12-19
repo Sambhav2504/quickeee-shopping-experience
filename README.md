@@ -3,8 +3,9 @@
 A responsive 5-screen fashion quick-commerce shopping flow built for the Quickeee engineering assignment.
 
 - **Repository:** https://github.com/Sambhav2504/quickeee-shopping-experience
-- **Live demo:** *(add Vercel URL after deploy)*
-- **Demo video:** *(add 1–2 min recording link)*
+- **Live demo:** **https://quickeee-shopping-experience.vercel.app**
+- **Demo video(Desktop):** **https://drive.google.com/file/d/1igOdYv2yD9HLJ7HgEkyJ7SQO8DFB-96O/view?usp=drive_link**
+- **Demo video(Mobile):** **https://drive.google.com/file/d/14SJSp1vEcgPv_tOX5tWEyUWs8EH7D7ue/view?usp=sharing**
 
 ---
 
