@@ -262,8 +262,10 @@ export function CheckoutPage() {
                     >
                       <label className="flex min-w-0 flex-1 cursor-pointer items-start gap-3">
                         <input
+                          id={`delivery-address-${addr.id}`}
                           type="radio"
                           name="delivery-address"
+                          value={addr.id}
                           checked={selected}
                           onChange={() => selectAddress(addr.id)}
                           className="mt-1 h-4 w-4 accent-[#191919]"
@@ -319,6 +321,7 @@ export function CheckoutPage() {
                       }`}
                     >
                       <input
+                        id={`delivery-slot-${slot.id}`}
                         type="radio"
                         name="delivery-slot"
                         value={slot.id}
@@ -388,8 +391,10 @@ export function CheckoutPage() {
                 >
                   <label className="flex cursor-pointer items-center gap-3 text-sm font-semibold">
                     <input
+                      id="payment-method-upi"
                       type="radio"
                       name="payment-method"
+                      value="upi"
                       checked={method === "upi"}
                       onChange={() => {
                         setMethod("upi");
@@ -426,7 +431,9 @@ export function CheckoutPage() {
                         </label>
                         <input
                           id="upi-id"
+                          name="upiId"
                           type="text"
+                          autoComplete="off"
                           value={upiId}
                           onBlur={() => setUpiTouched(true)}
                           onChange={(e) => {
@@ -467,8 +474,10 @@ export function CheckoutPage() {
                   <label className="flex cursor-pointer items-center justify-between gap-2 text-sm font-semibold">
                     <span className="flex items-center gap-3">
                       <input
+                        id="payment-method-card"
                         type="radio"
                         name="payment-method"
+                        value="card"
                         checked={method === "card"}
                         onChange={() => {
                           setMethod("card");
@@ -494,6 +503,7 @@ export function CheckoutPage() {
                         </label>
                         <input
                           id="card-name"
+                          name="cardName"
                           type="text"
                           autoComplete="cc-name"
                           value={cardName}
@@ -501,10 +511,15 @@ export function CheckoutPage() {
                           onChange={(e) => setCardName(e.target.value)}
                           placeholder="Name on card"
                           aria-invalid={Boolean(cardTouched.name && cardResult.errors.holderName)}
+                          aria-describedby={
+                            cardTouched.name && cardResult.errors.holderName
+                              ? "card-name-error"
+                              : undefined
+                          }
                           className="mt-1 min-h-11 w-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-sm focus:border-[var(--text-primary)]"
                         />
                         {cardTouched.name && cardResult.errors.holderName && (
-                          <p role="alert" className="mt-1 text-xs text-[var(--danger)]">
+                          <p id="card-name-error" role="alert" className="mt-1 text-xs text-[var(--danger)]">
                             {cardResult.errors.holderName}
                           </p>
                         )}
@@ -516,6 +531,7 @@ export function CheckoutPage() {
                         </label>
                         <input
                           id="card-number"
+                          name="cardNumber"
                           type="text"
                           inputMode="numeric"
                           autoComplete="cc-number"
@@ -525,10 +541,15 @@ export function CheckoutPage() {
                           onChange={(e) => setCardNumber(formatCardNumber(e.target.value))}
                           placeholder="4000 1234 5678 9012"
                           aria-invalid={Boolean(cardTouched.number && cardResult.errors.number)}
+                          aria-describedby={
+                            cardTouched.number && cardResult.errors.number
+                              ? "card-number-error"
+                              : undefined
+                          }
                           className="mt-1 min-h-11 w-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-sm tabular-nums focus:border-[var(--text-primary)]"
                         />
                         {cardTouched.number && cardResult.errors.number && (
-                          <p role="alert" className="mt-1 text-xs text-[var(--danger)]">
+                          <p id="card-number-error" role="alert" className="mt-1 text-xs text-[var(--danger)]">
                             {cardResult.errors.number}
                           </p>
                         )}
@@ -541,6 +562,7 @@ export function CheckoutPage() {
                           </label>
                           <input
                             id="card-expiry"
+                            name="cardExpiry"
                             type="text"
                             inputMode="numeric"
                             autoComplete="cc-exp"
@@ -550,10 +572,15 @@ export function CheckoutPage() {
                             onChange={(e) => setCardExpiry(formatExpiry(e.target.value))}
                             placeholder="12/28"
                             aria-invalid={Boolean(cardTouched.expiry && cardResult.errors.expiry)}
+                            aria-describedby={
+                              cardTouched.expiry && cardResult.errors.expiry
+                                ? "card-expiry-error"
+                                : undefined
+                            }
                             className="mt-1 min-h-11 w-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-sm tabular-nums focus:border-[var(--text-primary)]"
                           />
                           {cardTouched.expiry && cardResult.errors.expiry && (
-                            <p role="alert" className="mt-1 text-xs text-[var(--danger)]">
+                            <p id="card-expiry-error" role="alert" className="mt-1 text-xs text-[var(--danger)]">
                               {cardResult.errors.expiry}
                             </p>
                           )}
@@ -565,6 +592,7 @@ export function CheckoutPage() {
                           </label>
                           <input
                             id="card-cvv"
+                            name="cardCvv"
                             type="password"
                             inputMode="numeric"
                             autoComplete="cc-csc"
@@ -576,10 +604,15 @@ export function CheckoutPage() {
                             }
                             placeholder="123"
                             aria-invalid={Boolean(cardTouched.cvv && cardResult.errors.cvv)}
+                            aria-describedby={
+                              cardTouched.cvv && cardResult.errors.cvv
+                                ? "card-cvv-error"
+                                : undefined
+                            }
                             className="mt-1 min-h-11 w-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-sm tabular-nums focus:border-[var(--text-primary)]"
                           />
                           {cardTouched.cvv && cardResult.errors.cvv && (
-                            <p role="alert" className="mt-1 text-xs text-[var(--danger)]">
+                            <p id="card-cvv-error" role="alert" className="mt-1 text-xs text-[var(--danger)]">
                               {cardResult.errors.cvv}
                             </p>
                           )}
@@ -599,8 +632,10 @@ export function CheckoutPage() {
                 >
                   <label className="flex cursor-pointer items-center gap-3 text-sm font-semibold">
                     <input
+                      id="payment-method-netbanking"
                       type="radio"
                       name="payment-method"
+                      value="netbanking"
                       checked={method === "netbanking"}
                       onChange={() => {
                         setMethod("netbanking");
@@ -638,7 +673,9 @@ export function CheckoutPage() {
                         </label>
                         <input
                           id="bank-search"
+                          name="bankSearch"
                           type="search"
+                          autoComplete="off"
                           value={bankQuery}
                           onChange={(e) => setBankQuery(e.target.value)}
                           placeholder="Search all banks..."
@@ -651,8 +688,10 @@ export function CheckoutPage() {
                               className="flex min-h-10 cursor-pointer items-center gap-2.5 border-b border-[var(--border-subtle)] px-3 text-xs last:border-b-0 hover:bg-[var(--bg-canvas)]"
                             >
                               <input
+                                id={`bank-${bank.id}`}
                                 type="radio"
                                 name="netbanking-bank"
+                                value={bank.id}
                                 checked={selectedBankId === bank.id}
                                 onChange={() => setSelectedBankId(bank.id)}
                                 className="h-3.5 w-3.5 accent-[#191919]"
@@ -682,8 +721,10 @@ export function CheckoutPage() {
                     }`}
                   >
                     <input
+                      id="payment-method-cod"
                       type="radio"
                       name="payment-method"
+                      value="cod"
                       disabled={!pricing.codEligible}
                       checked={method === "cod"}
                       onChange={() => {

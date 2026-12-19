@@ -239,7 +239,9 @@ export function ListingPage() {
               </label>
               <input
                 id="product-search"
+                name="search"
                 type="search"
+                autoComplete="off"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search name or brand..."
@@ -346,6 +348,7 @@ export function ListingPage() {
             </label>
             <select
               id="sort-select"
+              name="sort"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
               className="min-h-11 border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-sm font-medium text-[var(--text-primary)] focus:border-[var(--text-primary)]"

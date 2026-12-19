@@ -93,9 +93,11 @@ export function BagLineItem({
 
         <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-3">
           {canChangeSize ? (
-            <label className="flex items-center gap-1.5 text-xs text-[var(--text-secondary)]">
+            <label htmlFor={`size-${line.id}`} className="flex items-center gap-1.5 text-xs text-[var(--text-secondary)]">
               <span>Size</span>
               <select
+                id={`size-${line.id}`}
+                name={`size-${line.id}`}
                 aria-label={`Size for ${product.name}`}
                 value={line.size}
                 onChange={(e) => onChangeVariant(line.id, e.target.value)}
@@ -150,6 +152,8 @@ export function BagLineItem({
           <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[var(--border-subtle)] pt-2.5 text-xs">
             <label className="inline-flex cursor-pointer items-center gap-1.5 font-medium text-[var(--text-primary)]">
               <input
+                id={`try-toggle-${line.id}`}
+                name={`try-toggle-${line.id}`}
                 type="checkbox"
                 checked={Boolean(line.trySize)}
                 onChange={(e) => {
@@ -165,6 +169,8 @@ export function BagLineItem({
             </label>
             {line.trySize && (
               <select
+                id={`try-size-${line.id}`}
+                name={`try-size-${line.id}`}
                 aria-label={`Extra try size for ${product.name}`}
                 value={line.trySize}
                 onChange={(e) => onSetTrySize?.(line.id, e.target.value)}

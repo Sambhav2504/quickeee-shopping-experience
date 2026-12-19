@@ -100,7 +100,9 @@ export function CouponsPage() {
           <div className="mt-2 flex gap-2">
             <input
               id="manual-coupon"
+              name="couponCode"
               type="text"
+              autoComplete="off"
               value={manualCode}
               onChange={(e) => {
                 setManualCode(e.target.value);

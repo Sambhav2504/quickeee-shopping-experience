@@ -132,6 +132,7 @@ export function AddressModal({ open, initial, onClose, onSave }: AddressModalPro
             </label>
             <input
               id="addr-name"
+              name="name"
               type="text"
               autoComplete="name"
               value={name}
@@ -154,6 +155,7 @@ export function AddressModal({ open, initial, onClose, onSave }: AddressModalPro
               </label>
               <input
                 id="addr-phone"
+                name="phone"
                 type="tel"
                 inputMode="numeric"
                 autoComplete="tel"
@@ -178,6 +180,7 @@ export function AddressModal({ open, initial, onClose, onSave }: AddressModalPro
               </label>
               <input
                 id="addr-pin"
+                name="pincode"
                 type="text"
                 inputMode="numeric"
                 autoComplete="postal-code"
@@ -203,8 +206,9 @@ export function AddressModal({ open, initial, onClose, onSave }: AddressModalPro
             </label>
             <input
               id="addr-line"
+              name="addressLine"
               type="text"
-              autoComplete="street-address"
+              autoComplete="address-line1"
               placeholder="House/flat no., building, street"
               value={addressLine}
               onChange={(e) => setAddressLine(e.target.value)}
@@ -226,6 +230,7 @@ export function AddressModal({ open, initial, onClose, onSave }: AddressModalPro
               </label>
               <input
                 id="addr-city"
+                name="city"
                 type="text"
                 autoComplete="address-level2"
                 value={city}
@@ -247,6 +252,7 @@ export function AddressModal({ open, initial, onClose, onSave }: AddressModalPro
               </label>
               <input
                 id="addr-state"
+                name="state"
                 type="text"
                 autoComplete="address-level1"
                 value={state}
